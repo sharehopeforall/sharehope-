@@ -173,12 +173,12 @@ const content = {
   },
 } as const;
 
-export default function ProgramsContent({ locale, programs, heroImage, editor }: { locale: string; programs?: PublicProgram[]; heroImage?: string; editor?: { onEditProgram: (slug: string) => void; onCreateProgram: () => void } }) {
+export default function ProgramsContent({ locale, programs, heroImage, programImages, editor }: { locale: string; programs?: PublicProgram[]; heroImage?: string; programImages?: Partial<Record<Exclude<CategoryId, "all">, string>>; editor?: { onEditProgram: (slug: string) => void; onCreateProgram: () => void } }) {
   const t = locale === "fr" ? content.fr : content.en;
 
   const rows: ProgramRow[] = programs
-    ? programs.filter((program) => program.category === "education" || program.category === "health" || program.category === "community").map((program, index) => ({ id: program.category as Exclude<CategoryId, "all">, slug: program.slug, title: program.title, description: program.description, initiatives: program.initiatives, buttonText: program.buttonText || (locale === "fr" ? "En savoir plus" : "Learn more"), image: program.imageUrl || IMAGES[program.category as keyof typeof IMAGES], imageAlt: program.imageAlt, rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }))
-    : t.rows.map((row, index) => ({ ...row, slug: row.id, image: IMAGES[row.id], rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }));
+    ? programs.filter((program) => program.category === "education" || program.category === "health" || program.category === "community").map((program, index) => ({ id: program.category as Exclude<CategoryId, "all">, slug: program.slug, title: program.title, description: program.description, initiatives: program.initiatives, buttonText: program.buttonText || (locale === "fr" ? "En savoir plus" : "Learn more"), image: programImages?.[program.category as Exclude<CategoryId, "all">] || program.imageUrl || IMAGES[program.category as keyof typeof IMAGES], imageAlt: program.imageAlt, rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }))
+    : t.rows.map((row, index) => ({ ...row, slug: row.id, image: programImages?.[row.id] || IMAGES[row.id], rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }));
 
   return (
     <div className="bg-brand-cream">
@@ -246,6 +246,7 @@ export default function ProgramsContent({ locale, programs, heroImage, editor }:
                       fill
                       sizes="(min-width: 1024px) 448px, 100vw"
                       className="object-cover"
+                      data-visual-key={`programs-${row.id}-image`}
                     />
                   </div>
                 </div>
