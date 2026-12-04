@@ -12,14 +12,14 @@ export function ProgramForm({ program, locale, order, onSubmit, onCancel, isSubm
   const [category, setCategory] = useState(program?.category ?? "community");
   const [published, setPublished] = useState(program?.published ?? false);
   const [featured, setFeatured] = useState(program?.featured ?? false);
-  const [imageUrl, setImageUrl] = useState(program?.imageUrl ?? "/images/hero-placeholders/children-school.png");
+  const [imageUrl, setImageUrl] = useState(program?.imageUrl ?? "");
   const [translations, setTranslations] = useState({ en: program?.en ?? emptyTranslation("en"), fr: program?.fr ?? emptyTranslation("fr") });
   const inputRef = useRef<HTMLInputElement>(null);
   const upload = useMediaUpload();
   const current = translations[editLocale];
   const update = (patch: Partial<ProgramTranslation>) => setTranslations((value) => ({ ...value, [editLocale]: { ...value[editLocale], ...patch } }));
   const replaceImage = (event: React.ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; event.target.value = ""; if (!file) return; upload.mutate(file, { onSuccess: ({ url }) => setImageUrl(url) }); };
-  return <form onSubmit={(event) => { event.preventDefault(); onSubmit({ slug, category, displayOrder: program?.displayOrder ?? order, published, featured, imageUrl, en: translations.en, fr: translations.fr }); }} className="overflow-hidden rounded-2xl border bg-[#FBF7EF] shadow-sm">
+  return <form onSubmit={(event) => { event.preventDefault(); onSubmit({ slug, category, displayOrder: program?.displayOrder ?? order, published, featured, imageUrl: imageUrl || null, en: translations.en, fr: translations.fr }); }} className="overflow-hidden rounded-2xl border bg-[#FBF7EF] shadow-sm">
     <div className="flex flex-wrap items-center gap-4 border-b bg-white px-5 py-4 text-sm">
       <label>Slug <input value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"))} className="ml-2 rounded-md border px-2 py-1" /></label>
       <label>Category <select value={category} onChange={(e) => setCategory(e.target.value)} className="ml-2 rounded-md border px-2 py-1"><option value="education">Education</option><option value="health">Health</option><option value="community">Community</option></select></label>
@@ -28,7 +28,7 @@ export function ProgramForm({ program, locale, order, onSubmit, onCancel, isSubm
       <div className="ml-auto flex rounded-lg border p-1"><button type="button" onClick={() => setEditLocale("en")} className={`rounded-md px-3 py-1 ${editLocale === "en" ? "bg-brand-navy text-white" : ""}`}>English</button><button type="button" onClick={() => setEditLocale("fr")} className={`rounded-md px-3 py-1 ${editLocale === "fr" ? "bg-brand-navy text-white" : ""}`}>Français</button></div>
     </div>
     <div className="grid gap-10 p-6 lg:grid-cols-12 lg:p-10">
-      <div className="lg:col-span-5"><input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={replaceImage} /><button type="button" onClick={() => inputRef.current?.click()} className="group relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-stone-100"><Image src={imageUrl} alt="" fill className="object-cover" /><span className="absolute inset-0 grid place-items-center bg-black/0 font-semibold text-white opacity-0 transition group-hover:bg-black/40 group-hover:opacity-100"><span><ImagePlus className="mr-2 inline" />{upload.isPending ? "Uploading…" : "Replace image"}</span></span></button></div>
+      <div className="lg:col-span-5"><input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={replaceImage} /><button type="button" onClick={() => inputRef.current?.click()} className="group relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-stone-100">{imageUrl ? <Image src={imageUrl} alt="" fill className="object-cover" /> : <span className="absolute inset-0 grid place-items-center font-semibold text-slate-500"><span><ImagePlus className="mx-auto mb-2" />Upload program image</span></span>}<span className={`absolute inset-0 grid place-items-center font-semibold text-white transition ${imageUrl ? "bg-black/0 opacity-0 group-hover:bg-black/40 group-hover:opacity-100" : "pointer-events-none opacity-0"}`}><span><ImagePlus className="mr-2 inline" />{upload.isPending ? "Uploading…" : "Replace image"}</span></span></button></div>
       <div className="space-y-5 lg:col-span-7">
         <input required={editLocale === "en"} aria-label="Program title" value={current.title} onChange={(e) => update({ title: e.target.value })} className="w-full border-0 bg-transparent font-serif text-4xl font-bold text-brand-navy outline-none focus:ring-2" />
         <textarea required={editLocale === "en"} aria-label="Program description" rows={5} value={current.description} onChange={(e) => update({ description: e.target.value })} className="w-full resize-none border-0 bg-transparent text-base leading-relaxed text-slate-600 outline-none focus:ring-2" />
