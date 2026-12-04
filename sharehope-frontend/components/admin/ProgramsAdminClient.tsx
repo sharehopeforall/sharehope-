@@ -3,12 +3,20 @@
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Eye, FileEdit, LayoutTemplate, List, Plus, Search, Shapes } from "lucide-react";
 import { ProgramForm } from "@/components/admin/forms/ProgramForm";
 import ProgramsContent from "@/components/public/ProgramsContent";
 import { useAdminPrograms, useCreateProgram, useDeleteProgram, useUpdateProgram } from "@/hooks/usePrograms";
+import { websiteApi } from "@/lib/api/website";
 import type { AdminProgram, ProgramInput, PublicProgram } from "@/types/program";
+import type { VisualPageContentResponse, VisualPatchMap } from "@/types/website";
+
+function programsHeroImage(content: VisualPatchMap) {
+  const images = Object.values(content).filter((patch) => patch.type === "image");
+  return images.find((patch) => patch.selector === '[data-visual-key="programs-hero-image"]')?.value
+    ?? images.find((patch) => patch.selector.includes("section:nth-of-type(1) > div:nth-of-type(2)") && patch.selector.endsWith("img:nth-of-type(1)"))?.value;
+}
 
 export function ProgramsAdminClient() {
   const searchParams = useSearchParams();
@@ -22,6 +30,15 @@ export function ProgramsAdminClient() {
   const [includeDrafts, setIncludeDrafts] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"ALL" | "PUBLISHED" | "DRAFT">("ALL");
+  const [visualContent, setVisualContent] = useState<VisualPageContentResponse | null>(null);
+
+  useEffect(() => {
+    let current = true;
+    websiteApi.getVisualContent("/programs", locale)
+      .then((result) => { if (current) setVisualContent(result); })
+      .catch(() => { if (current) setVisualContent(null); });
+    return () => { current = false; };
+  }, [locale]);
 
   const save = (input: ProgramInput) => {
     if (editing === "new") create.mutate(input, { onSuccess: () => setEditing(null) });
@@ -41,6 +58,13 @@ export function ProgramsAdminClient() {
     const text = program[locale] || program.en;
     return (filter === "ALL" || filter === status) && `${text.title} ${program.category} ${text.description}`.toLowerCase().includes(query.toLowerCase());
   }), [data, filter, locale, query]);
+  const heroImage = useMemo(() => {
+    if (!visualContent) return undefined;
+    const content = includeDrafts && Object.keys(visualContent.draftContent).length
+      ? visualContent.draftContent
+      : visualContent.publishedContent;
+    return programsHeroImage(content);
+  }, [includeDrafts, visualContent]);
 
   if (isLoading) return <p className="p-6 text-sm text-muted-foreground">Loading programs…</p>;
   if (isError) return <p className="p-6 text-sm text-destructive">Programs could not be loaded.</p>;
@@ -54,7 +78,7 @@ export function ProgramsAdminClient() {
     {editing && <ProgramForm key={editing === "new" ? "new" : editing.id} program={editing === "new" ? undefined : editing} locale={locale} order={data.length + 1} onSubmit={save} onCancel={() => setEditing(null)} isSubmitting={create.isPending || update.isPending} />}
     {(create.isError || update.isError || remove.isError) && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800">The program change could not be saved. Check required content and make sure the slug is unique.</p>}
 
-    {!editing && view === "layout" && <div className="overflow-hidden rounded-2xl border bg-white shadow-sm"><div className="flex flex-wrap items-center justify-between gap-3 border-b bg-slate-50 px-5 py-3"><div><p className="text-sm font-bold text-brand-navy">Public website layout</p><p className="text-xs text-slate-500">Click a program’s action button to edit its content, initiatives, or image.</p></div><div className="flex items-center gap-3"><label className="flex items-center gap-2 text-xs font-semibold text-slate-600"><input type="checkbox" checked={includeDrafts} onChange={(event) => setIncludeDrafts(event.target.checked)} /> Preview drafts</label><a href={`/${locale}/programs`} target="_blank" rel="noreferrer" className="text-xs font-bold text-brand-green">Open public page ↗</a></div></div><ProgramsContent locale={locale} programs={previewPrograms} editor={{ onEditProgram: (slug) => { const program = data.find((item) => item.slug === slug); if (program) setEditing(program); }, onCreateProgram: () => setEditing("new") }} /></div>}
+    {!editing && view === "layout" && <div className="overflow-hidden rounded-2xl border bg-white shadow-sm"><div className="flex flex-wrap items-center justify-between gap-3 border-b bg-slate-50 px-5 py-3"><div><p className="text-sm font-bold text-brand-navy">Public website layout</p><p className="text-xs text-slate-500">Click a program’s action button to edit its content, initiatives, or image.</p></div><div className="flex items-center gap-3"><label className="flex items-center gap-2 text-xs font-semibold text-slate-600"><input type="checkbox" checked={includeDrafts} onChange={(event) => setIncludeDrafts(event.target.checked)} /> Preview drafts</label><a href={`/${locale}/programs`} target="_blank" rel="noreferrer" className="text-xs font-bold text-brand-green">Open public page ↗</a></div></div><ProgramsContent locale={locale} programs={previewPrograms} heroImage={heroImage} editor={{ onEditProgram: (slug) => { const program = data.find((item) => item.slug === slug); if (program) setEditing(program); }, onCreateProgram: () => setEditing("new") }} /></div>}
 
     {!editing && view === "library" && <>
       <section className="grid gap-3 sm:grid-cols-3">{[

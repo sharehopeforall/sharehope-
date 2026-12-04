@@ -173,7 +173,7 @@ const content = {
   },
 } as const;
 
-export default function ProgramsContent({ locale, programs, editor }: { locale: string; programs?: PublicProgram[]; editor?: { onEditProgram: (slug: string) => void; onCreateProgram: () => void } }) {
+export default function ProgramsContent({ locale, programs, heroImage, editor }: { locale: string; programs?: PublicProgram[]; heroImage?: string; editor?: { onEditProgram: (slug: string) => void; onCreateProgram: () => void } }) {
   const t = locale === "fr" ? content.fr : content.en;
 
   const rows: ProgramRow[] = programs
@@ -202,12 +202,13 @@ export default function ProgramsContent({ locale, programs, editor }: { locale: 
           <div className="polaroid-frame relative w-full max-w-xl -rotate-1 rounded-sm border border-stone-200/80 bg-white p-4 pb-8">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-stone-100">
               <Image
-                src={HERO_IMAGE}
+                src={heroImage || HERO_IMAGE}
                 alt={t.heroImageAlt}
                 fill
                 priority
                 sizes="(min-width: 768px) 576px, 100vw"
                 className="object-cover"
+                data-visual-key="programs-hero-image"
               />
             </div>
             <p className="font-handwriting mt-3 text-center text-xl font-bold text-slate-700">
