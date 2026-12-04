@@ -84,6 +84,86 @@ class VisualPageContentServiceTest {
         assertEquals(content, page.getDraftContent());
         verify(repository).save(page);
         verify(repository).flush();
-        verify(translation).translate("/", "en", content, null);
+        verify(translation).translate("/", "en", content, 0L);
+    }
+
+    @Test
+    void frenchPublishedContentUsesEnglishMediaAndKeepsFrenchText() {
+        Map<String, Object> englishImage = Map.of(
+                "selector", "[data-visual-key=hero]",
+                "type", "image",
+                "value", "/uploads/group.webp"
+        );
+        Map<String, Object> frenchText = Map.of(
+                "selector", "[data-visual-key=title]",
+                "type", "text",
+                "value", "Nos Programmes"
+        );
+        VisualPageContent english = VisualPageContent.builder()
+                .id(UUID.randomUUID())
+                .pagePath("/programs")
+                .locale("en")
+                .publishedContent(new HashMap<>(Map.of("hero::image", englishImage)))
+                .updatedAt(OffsetDateTime.now())
+                .build();
+        VisualPageContent french = VisualPageContent.builder()
+                .id(UUID.randomUUID())
+                .pagePath("/programs")
+                .locale("fr")
+                .publishedContent(new HashMap<>(Map.of("title::text", frenchText)))
+                .updatedAt(OffsetDateTime.now())
+                .build();
+        when(repository.findByPagePathAndLocale("/programs", "fr")).thenReturn(Optional.of(french));
+        when(repository.findByPagePathAndLocale("/programs", "en")).thenReturn(Optional.of(english));
+
+        Map<String, Object> result = service.getPublished("/programs", "fr");
+
+        assertEquals(frenchText, result.get("title::text"));
+        assertEquals(englishImage, result.get("hero::image"));
+    }
+
+    @Test
+    void mediaSavedInFrenchIsMirroredIntoEnglishDraft() {
+        Map<String, Object> englishText = Map.of(
+                "selector", "[data-visual-key=title]",
+                "type", "text",
+                "value", "Our Programs"
+        );
+        VisualPageContent french = VisualPageContent.builder()
+                .id(UUID.randomUUID())
+                .pagePath("/programs")
+                .locale("fr")
+                .draftContent(new HashMap<>())
+                .publishedContent(new HashMap<>())
+                .updatedAt(OffsetDateTime.now())
+                .version(2L)
+                .build();
+        VisualPageContent english = VisualPageContent.builder()
+                .id(UUID.randomUUID())
+                .pagePath("/programs")
+                .locale("en")
+                .draftContent(new HashMap<>(Map.of("title::text", englishText)))
+                .publishedContent(new HashMap<>())
+                .updatedAt(OffsetDateTime.now())
+                .version(4L)
+                .build();
+        when(repository.findByPagePathAndLocale("/programs", "fr")).thenReturn(Optional.of(french));
+        when(repository.findByPagePathAndLocale("/programs", "en")).thenReturn(Optional.of(english));
+        Map<String, Object> image = Map.of(
+                "selector", "[data-visual-key=hero]",
+                "type", "image",
+                "value", "/uploads/new-group.webp"
+        );
+        Map<String, Object> frenchText = Map.of(
+                "selector", "[data-visual-key=title]",
+                "type", "text",
+                "value", "Nos Programmes"
+        );
+        Map<String, Object> content = Map.of("hero::image", image, "title::text", frenchText);
+
+        service.saveDraft("/programs", "fr", content, 2L);
+
+        assertEquals(englishText, english.getDraftContent().get("title::text"));
+        assertEquals(image, english.getDraftContent().get("hero::image"));
     }
 }

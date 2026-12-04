@@ -7,6 +7,7 @@ import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.LinkedHashMap;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,13 +22,36 @@ public class VisualPageContentService {
     @Transactional(readOnly = true)
     public VisualPageContentResponse getAdmin(String path, String locale) {
         validate(path, locale);
-        return repository.findByPagePathAndLocale(path, locale).map(this::response).orElse(new VisualPageContentResponse(path, locale, Map.of(), Map.of(), null, null, 0L, null));
+        VisualPageContent localized = repository.findByPagePathAndLocale(path, locale).orElse(null);
+        VisualPageContent english = "en".equals(locale)
+                ? localized
+                : repository.findByPagePathAndLocale(path, "en").orElse(null);
+        if (localized == null) {
+            return new VisualPageContentResponse(
+                    path,
+                    locale,
+                    withSharedMedia(Map.of(), english == null ? Map.of() : english.getDraftContent()),
+                    withSharedMedia(Map.of(), english == null ? Map.of() : english.getPublishedContent()),
+                    null,
+                    null,
+                    0L,
+                    null
+            );
+        }
+        return response(localized, english, null);
     }
 
     @Transactional(readOnly = true)
     public Map<String, Object> getPublished(String path, String locale) {
         validate(path, locale);
-        return repository.findByPagePathAndLocale(path, locale).map(VisualPageContent::getPublishedContent).orElse(Map.of());
+        Map<String, Object> localized = repository.findByPagePathAndLocale(path, locale)
+                .map(VisualPageContent::getPublishedContent)
+                .orElse(Map.of());
+        if ("en".equals(locale)) return localized;
+        Map<String, Object> english = repository.findByPagePathAndLocale(path, "en")
+                .map(VisualPageContent::getPublishedContent)
+                .orElse(Map.of());
+        return withSharedMedia(localized, english);
     }
 
     @Transactional
@@ -41,13 +65,19 @@ public class VisualPageContentService {
         page.setDraftContent(new HashMap<>(content));
         repository.save(page);
 
+        // Photos and other visual media describe the page, not its language.
+        // Mirror them immediately so a media edit made in either locale is
+        // available to the other locale even if automatic text translation is
+        // delayed or unavailable.
+        VisualPageContent target = page(path, opposite(locale));
+        target.setDraftContent(withSharedMedia(target.getDraftContent(), content));
+        repository.save(target);
+
         repository.flush();
         // Translation is deliberately asynchronous: the authoritative draft is
         // committed promptly and cannot be lost because an external provider is
         // slow or unavailable.
-        Long targetVersion = repository.findByPagePathAndLocale(path, opposite(locale))
-                .map(VisualPageContent::getVersion)
-                .orElse(null);
+        Long targetVersion = target.getVersion();
         draftTranslationService.translate(path, locale, new HashMap<>(content), targetVersion);
         return response(page, null);
     }
@@ -62,6 +92,7 @@ public class VisualPageContentService {
         repository.save(page);
 
         VisualPageContent target = page(path, opposite(locale));
+        target.setDraftContent(withSharedMedia(target.getDraftContent(), page.getDraftContent()));
         target.setPublishedContent(new HashMap<>(target.getDraftContent()));
         target.setPublishedAt(OffsetDateTime.now());
         repository.save(target);
@@ -102,8 +133,34 @@ public class VisualPageContentService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This page was changed by another editor. Reload before continuing.");
         }
     }
-    private VisualPageContentResponse response(VisualPageContent page) { return response(page, null); }
-    private VisualPageContentResponse response(VisualPageContent page, Boolean translationSucceeded) { return new VisualPageContentResponse(page.getPagePath(), page.getLocale(), page.getDraftContent(), page.getPublishedContent(), page.getUpdatedAt(), page.getPublishedAt(), page.getVersion(), translationSucceeded); }
+    private VisualPageContentResponse response(VisualPageContent page) { return response(page, null, null); }
+    private VisualPageContentResponse response(VisualPageContent page, Boolean translationSucceeded) { return response(page, null, translationSucceeded); }
+    private VisualPageContentResponse response(VisualPageContent page, VisualPageContent english, Boolean translationSucceeded) {
+        Map<String, Object> draft = page.getDraftContent();
+        Map<String, Object> published = page.getPublishedContent();
+        if (!"en".equals(page.getLocale()) && english != null) {
+            draft = withSharedMedia(draft, english.getDraftContent());
+            published = withSharedMedia(published, english.getPublishedContent());
+        }
+        return new VisualPageContentResponse(page.getPagePath(), page.getLocale(), draft, published, page.getUpdatedAt(), page.getPublishedAt(), page.getVersion(), translationSucceeded);
+    }
+
+    private Map<String, Object> withSharedMedia(Map<String, Object> localized, Map<String, Object> sharedSource) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        localized.forEach((key, value) -> {
+            if (!isSharedMediaPatch(value)) result.put(key, value);
+        });
+        sharedSource.forEach((key, value) -> {
+            if (isSharedMediaPatch(value)) result.put(key, value);
+        });
+        return result;
+    }
+
+    private boolean isSharedMediaPatch(Object value) {
+        if (!(value instanceof Map<?, ?> patch)) return false;
+        Object type = patch.get("type");
+        return "image".equals(type) || "video".equals(type) || "background".equals(type);
+    }
     private void validate(String path, String locale) {
         if (path == null || !path.startsWith("/") || path.contains("..") || path.length() > 255) throw new IllegalArgumentException("Invalid page path.");
         if (!"en".equals(locale) && !"fr".equals(locale)) throw new IllegalArgumentException("Unsupported locale.");
