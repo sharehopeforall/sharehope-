@@ -66,6 +66,7 @@ export async function POST(request: Request) {
         amountCents: Math.max(1, Math.round(Number(amount.value || 0) * 100)),
         currency: amount.currency_code || "USD", frequency: subscriptionReference ? "Monthly" : "One-time",
         designation: resource.custom_id || "general", status: completed ? "Succeeded" : "Failed",
+        liveMode: process.env.PAYPAL_ENVIRONMENT === "live",
       }),
     });
     if (!response.ok) return NextResponse.json({ error: "Donation recording failed." }, { status: 502 });

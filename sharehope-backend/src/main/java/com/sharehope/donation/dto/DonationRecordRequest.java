@@ -17,4 +17,5 @@ public record DonationRecordRequest(
         @NotBlank String frequency,
         String designation,
         @NotBlank String status,
+        @NotNull Boolean liveMode,
         String receiptUrl) {}

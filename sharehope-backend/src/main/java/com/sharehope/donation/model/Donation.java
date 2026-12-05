@@ -26,6 +26,8 @@ public class Donation {
     @Column(nullable = false, length = 20) private String frequency;
     @Column(length = 120) private String designation;
     @Column(nullable = false, length = 30) private String status;
+    @Builder.Default
+    @Column(name = "live_mode", nullable = false) private boolean liveMode = true;
     @Column(name = "receipt_url", columnDefinition = "text") private String receiptUrl;
     @Column(name = "confirmation_sent_at") private OffsetDateTime confirmationSentAt;
     @Column(name = "cancellation_sent_at") private OffsetDateTime cancellationSentAt;

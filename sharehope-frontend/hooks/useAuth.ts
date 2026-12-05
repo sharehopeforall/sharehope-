@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "@/lib/api/auth";
+import { ApiError } from "@/lib/api/client";
 import type { User } from "@/types/user";
 
 const CURRENT_USER_KEY = ["auth", "currentUser"];
@@ -15,8 +16,9 @@ export function useCurrentUser() {
     queryFn: async () => {
       try {
         return await authApi.currentUser();
-      } catch {
-        return null;
+      } catch (error) {
+        if (error instanceof ApiError && (error.status === 401 || error.status === 403)) return null;
+        throw error;
       }
     },
     staleTime: 60_000,

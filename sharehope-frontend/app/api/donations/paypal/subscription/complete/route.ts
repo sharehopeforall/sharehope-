@@ -35,6 +35,7 @@ export async function GET(request: Request) {
         amountCents: Math.max(1, Math.round(Number(amount?.value || 0) * 100)),
         currency: amount?.currency_code || "USD", frequency: "Monthly",
         designation: subscription.custom_id || "general", status: "Succeeded",
+        liveMode: process.env.PAYPAL_ENVIRONMENT === "live",
       }),
     }, 8_000);
     if (!response.ok) throw new Error("Donation recording failed.");

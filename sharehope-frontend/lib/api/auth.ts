@@ -13,7 +13,7 @@ export const authApi = {
     apiClient.post<User>("/auth/login", { email, password, mfaCode }, { auth: false }),
   googleLogin: (credential: string) =>
     apiClient.post<User>("/auth/google", { credential }, { auth: false }),
-  currentUser: () => apiClient.get<User>("/auth/me"),
+  currentUser: () => apiClient.get<User>("/auth/me", { auth: false }),
   logout: () => apiClient.post<void>("/auth/logout"),
   forgotPassword: (email: string) => apiClient.post<{ message: string }>("/auth/forgot-password", { email }, { auth: false }),
   resetPassword: (token: string, password: string) => apiClient.post<{ message: string }>("/auth/reset-password", { token, password }, { auth: false }),

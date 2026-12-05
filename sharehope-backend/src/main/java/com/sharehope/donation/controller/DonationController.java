@@ -49,6 +49,7 @@ public class DonationController {
                 && "Succeeded".equalsIgnoreCase(request.status())) donation.setSubscriptionStatus("Active");
         donation.setDesignation(request.designation());
         donation.setStatus(request.status());
+        donation.setLiveMode(request.liveMode());
         if (request.receiptUrl() != null && !request.receiptUrl().isBlank()) donation.setReceiptUrl(request.receiptUrl());
         donation = repo.save(donation);
         if (created) {

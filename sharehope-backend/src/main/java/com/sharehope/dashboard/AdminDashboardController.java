@@ -22,20 +22,15 @@ public class AdminDashboardController {
 
     @GetMapping
     @Transactional(readOnly = true)
-    public DashboardResponse dashboard() {
-        var successful = donations.findAllByOrderByCreatedAtDesc().stream()
-                .filter(donation -> "Succeeded".equalsIgnoreCase(donation.getStatus()))
-                .toList();
-        long donationTotalCents = successful.stream().mapToLong(donation -> donation.getAmountCents()).sum();
-        long activeMonthlyDonors = successful.stream()
-                .filter(donation -> "Monthly".equalsIgnoreCase(donation.getFrequency()))
-                .filter(donation -> donation.getSubscriptionStatus() == null || "Active".equalsIgnoreCase(donation.getSubscriptionStatus()))
-                .map(donation -> donation.getSubscriptionReference() != null ? donation.getSubscriptionReference() : donation.getDonorEmail())
-                .filter(Objects::nonNull).distinct().count();
-        long newApplications = submissions.findAllByOrderByCreatedAtDesc().stream()
-                .filter(submission -> "NEW".equalsIgnoreCase(submission.getStatus())).count();
-        var recent = registrations.findTop6ByOrderByCreatedAtDesc().stream().map(RecentRegistration::from).toList();
-        return new DashboardResponse(donationTotalCents, successful.size(), activeMonthlyDonors,
+    public DashboardResponse dashboard(@RequestParam(defaultValue = "en") String locale) {
+        String safeLocale = "fr".equalsIgnoreCase(locale) ? "fr" : "en";
+        long donationTotalCents = donations.sumLiveSuccessfulAmountCents();
+        long successfulDonations = donations.countByLiveModeTrueAndStatusIgnoreCase("Succeeded");
+        long activeMonthlyDonors = donations.countActiveLiveMonthlySubscriptions();
+        long newApplications = submissions.countByStatusIgnoreCase("NEW");
+        var recent = registrations.findTop6ByOrderByCreatedAtDesc().stream()
+                .map(registration -> RecentRegistration.from(registration, safeLocale)).toList();
+        return new DashboardResponse(donationTotalCents, successfulDonations, activeMonthlyDonors,
                 newApplications, subscribers.count(), registrations.countUpcomingVolunteers(OffsetDateTime.now()), recent,
                 OffsetDateTime.now());
     }
@@ -46,8 +41,9 @@ public class AdminDashboardController {
     public record RecentRegistration(UUID id, String fullName, String registrationType, String status,
                                      String eventTitle, OffsetDateTime createdAt) {
         @SuppressWarnings("unchecked")
-        static RecentRegistration from(EventRegistration registration) {
-            Object value = registration.getEvent().getTranslations().get("en");
+        static RecentRegistration from(EventRegistration registration, String locale) {
+            Object value = registration.getEvent().getTranslations().get(locale);
+            if (!(value instanceof Map<?, ?>)) value = registration.getEvent().getTranslations().get("en");
             Map<String, Object> translation = value instanceof Map<?, ?> map ? (Map<String, Object>) map : Map.of();
             return new RecentRegistration(registration.getId(), registration.getFullName(), registration.getRegistrationType(),
                     registration.getStatus(), String.valueOf(translation.getOrDefault("title", registration.getEvent().getSlug())),

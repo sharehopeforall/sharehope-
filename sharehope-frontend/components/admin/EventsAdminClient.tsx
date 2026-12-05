@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarCheck, Eye, LayoutTemplate, List, Plus, Search, TicketCheck } from "lucide-react";
 import { EventRegistrationsPanel } from "@/components/admin/EventRegistrationsPanel";
 import EventsContent from "@/components/public/EventsContent";
@@ -106,6 +106,14 @@ export function EventsAdminClient() {
   const [includeDrafts, setIncludeDrafts] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"ALL" | AdminEvent["status"]>("ALL");
+  const requestedEventHandled = useRef(false);
+  useEffect(() => {
+    const eventId = searchParams.get("event");
+    if (!eventId || requestedEventHandled.current || data.length === 0) return;
+    requestedEventHandled.current = true;
+    const requestedEvent = data.find((event) => event.id === eventId);
+    if (requestedEvent) queueMicrotask(() => setEditing(requestedEvent));
+  }, [data, searchParams]);
   const save = (value: EventInput) => editing === "new" ? create.mutate(value, { onSuccess: () => setEditing(null) }) : editing && update.mutate({ id: editing.id, data: value }, { onSuccess: () => setEditing(null) });
 
   const previewEvents = useMemo<PublicEvent[]>(() => data

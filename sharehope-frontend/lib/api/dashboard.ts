@@ -21,5 +21,5 @@ export type OwnerDashboardSummary = {
 };
 
 export const dashboardApi = {
-  summary: () => apiClient.get<OwnerDashboardSummary>("/admin/dashboard"),
+  summary: (locale: string) => apiClient.get<OwnerDashboardSummary>(`/admin/dashboard?locale=${encodeURIComponent(locale)}`),
 };
