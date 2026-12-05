@@ -7,7 +7,7 @@ import type { BlogPageSettings, BlogPostInput } from "@/types/blog";
 const key = ["admin-blog"];
 
 export function useAdminBlogPosts() {
-  return useQuery({ queryKey: key, queryFn: blogApi.listAdmin });
+  return useQuery({ queryKey: key, queryFn: blogApi.listAdmin, staleTime: 0, refetchOnMount: "always" });
 }
 
 export function useBlogSettings() { return useQuery({ queryKey: ["blog-settings"], queryFn: blogApi.getSettings }); }
@@ -35,5 +35,5 @@ export function useUnpublishBlogPost() {
 
 export function useDeleteBlogPost() {
   const client = useQueryClient();
-  return useMutation({ mutationFn: blogApi.remove, onSuccess: () => client.invalidateQueries({ queryKey: key }) });
+  return useMutation({ mutationFn: blogApi.remove, onSuccess: () => client.invalidateQueries({ queryKey: key, refetchType: "all" }) });
 }

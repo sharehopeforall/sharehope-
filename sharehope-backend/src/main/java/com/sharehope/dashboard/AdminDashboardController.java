@@ -28,7 +28,8 @@ public class AdminDashboardController {
         long successfulDonations = donations.countByLiveModeTrueAndStatusIgnoreCase("Succeeded");
         long activeMonthlyDonors = donations.countActiveLiveMonthlySubscriptions();
         long newApplications = submissions.countByStatusIgnoreCase("NEW");
-        var recent = registrations.findTop6ByOrderByCreatedAtDesc().stream()
+        var recent = registrations.findTop6ByEvent_StatusAndEvent_StartAtGreaterThanEqualOrderByCreatedAtDesc(
+                        "PUBLISHED", OffsetDateTime.now()).stream()
                 .map(registration -> RecentRegistration.from(registration, safeLocale)).toList();
         return new DashboardResponse(donationTotalCents, successfulDonations, activeMonthlyDonors,
                 newApplications, subscribers.count(), registrations.countUpcomingVolunteers(OffsetDateTime.now()), recent,

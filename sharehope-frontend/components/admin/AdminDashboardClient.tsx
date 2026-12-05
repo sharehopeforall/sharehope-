@@ -18,7 +18,7 @@ function Skeleton(){return <div role="status" aria-live="polite" className="anim
 export function AdminDashboardClient(){
  const locale=useLocale(),client=useQueryClient();const{data:user}=useCurrentUser();const owner=user?.role==="SUPER_ADMIN";const[createOpen,setCreateOpen]=useState(false);
  const events=useAdminEvents(),programs=useAdminPrograms(),blog=useAdminBlogPosts(),team=useTeamMembers(owner);
- const summary=useQuery({queryKey:["admin-dashboard-summary",locale],queryFn:()=>dashboardApi.summary(locale),enabled:owner});
+ const summary=useQuery({queryKey:["admin-dashboard-summary",locale],queryFn:()=>dashboardApi.summary(locale),enabled:owner,staleTime:0,refetchOnMount:"always"});
  const now=events.dataUpdatedAt;const compactDate=useMemo(()=>new Intl.DateTimeFormat(locale,{month:"short",day:"numeric",year:"numeric"}),[locale]);const dateTime=useMemo(()=>new Intl.DateTimeFormat(locale,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),[locale]);const money=useMemo(()=>new Intl.NumberFormat(locale,{style:"currency",currency:"USD"}),[locale]);
  const upcomingAll=useMemo(()=>(events.data??[]).filter(e=>e.status==="PUBLISHED"&&new Date(e.startAt).getTime()>=now).sort((a,b)=>Date.parse(a.startAt)-Date.parse(b.startAt)),[events.data,now]);const upcoming=upcomingAll.slice(0,3);
  const draftEvents=(events.data??[]).filter(e=>e.status==="DRAFT"),draftPrograms=(programs.data??[]).filter(p=>!p.published),draftPosts=(blog.data??[]).filter(p=>p.status==="DRAFT");
