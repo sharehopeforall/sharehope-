@@ -31,7 +31,7 @@ export function Sidebar() {
   const managementLinks = [
     ...(owner ? [
       { href: "/admin/donations", label: "Donations", icon: CircleDollarSign },
-      { href: "/admin/submissions", label: "Applications", icon: Inbox },
+      { href: "/admin/submissions", label: "Inbox", icon: Inbox },
       { href: "/admin/subscribers", label: "Newsletter", icon: Mail },
     ] : []),
     { href: "/admin/programs", label: t("programs"), icon: HeartHandshake },

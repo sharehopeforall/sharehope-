@@ -154,6 +154,13 @@ export default function Navbar({ managed }: { managed?: ManagedPageContent | nul
                 >
                   {t("partnerWithUs")}
                 </Link>
+                <Link
+                  href="/contact"
+                  onClick={closeMenus}
+                  className="block rounded-lg px-4 py-3 hover:bg-slate-50"
+                >
+                  {t("contact")}
+                </Link>
               </div>
             )}
           </div>
@@ -231,6 +238,7 @@ export default function Navbar({ managed }: { managed?: ManagedPageContent | nul
             <Link href="/ministry" onClick={closeMenus} className="border-b border-slate-100 py-3">{t("ministry")}</Link>
             <Link href="/blog" onClick={closeMenus} className="border-b border-slate-100 py-3">{t("blog")}</Link>
             <Link href="/get-involved" onClick={closeMenus} className="border-b border-slate-100 py-3">{setting("getInvolvedLabel", t("getInvolved"))}</Link>
+            <Link href="/contact" onClick={closeMenus} className="border-b border-slate-100 py-3">{t("contact")}</Link>
             <Link href="/donate" onClick={closeMenus} className="mt-5 rounded-full bg-brand-orange px-6 py-3 text-center font-bold text-white">{setting("donateLabel", t("donate"))}</Link>
           </div>
         </nav>
