@@ -51,7 +51,7 @@ export function Sidebar() {
       <nav className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2 pb-4">
         {groups.map((group) => <div key={group.label}><p className="px-3 pb-1.5 text-[10px] font-black uppercase tracking-[.18em] text-slate-400">{group.label}</p><div className="space-y-1">{group.links.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || (href === "/admin/settings" && pathname === "/admin/users");
-          return <Link onClick={close} key={href} href={href} aria-current={active ? "page" : undefined} className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green ${active ? "bg-brand-navy font-semibold text-white" : "hover:bg-muted"}`}><Icon className="h-4 w-4" />{label}</Link>;
+          return <Link onClick={close} key={href} href={href} aria-current={active ? "page" : undefined} className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green ${active ? "bg-[#FFF1B8] font-semibold text-[#25352D]" : "hover:bg-[#FAF8F2]"}`}><Icon className="h-4 w-4" />{label}</Link>;
         })}</div></div>)}
       </nav>
       {user && (
