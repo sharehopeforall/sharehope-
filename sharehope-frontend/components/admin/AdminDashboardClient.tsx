@@ -12,7 +12,7 @@ import {useAdminPrograms} from "@/hooks/usePrograms";
 import {useTeamMembers} from "@/hooks/useTeam";
 import {dashboardApi, type DashboardRegistration} from "@/lib/api/dashboard";
 
-const statusStyle: Record<DashboardRegistration["status"], string> = {PENDING_CONFIRMATION:"bg-amber-100 text-amber-800",CONFIRMED:"bg-emerald-100 text-emerald-800",CHECKED_IN:"bg-teal-100 text-teal-800",CANCELLED:"bg-slate-100 text-slate-600"};
+const statusStyle: Record<DashboardRegistration["status"], string> = {PENDING_CONFIRMATION:"bg-amber-100 text-amber-800",CONFIRMED:"bg-emerald-100 text-emerald-800",CHECKED_IN:"bg-blue-100 text-blue-800",CANCELLED:"bg-slate-100 text-slate-600"};
 function Skeleton(){return <div role="status" aria-live="polite" className="animate-pulse space-y-6 p-5 lg:p-8" aria-label="Loading dashboard"><span className="sr-only">Loading dashboard</span><div className="h-48 rounded-3xl bg-slate-200"/><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[1,2,3,4].map(x=><div key={x} className="h-32 rounded-2xl bg-slate-200"/>)}</div><div className="h-80 rounded-2xl bg-slate-200"/></div>}
 
 export function AdminDashboardClient(){
