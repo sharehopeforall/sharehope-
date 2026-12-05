@@ -8,7 +8,7 @@ export default function PublicPageHeader({ title, subtitle, align = "left" }: { 
           {title}
         </h1>
         {subtitle && <p className={`mt-5 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl ${centered ? "mx-auto text-balance" : ""}`}>{subtitle}</p>}
-        <div className={`mt-7 h-1 w-20 rounded-full ${centered ? "bg-brand-orange" : "bg-[#13306B]"}`} aria-hidden="true" />
+        {!centered && <div className="mt-6 h-1 w-20 rounded-full bg-[#13306B]" aria-hidden="true" />}
       </div>
     </section>
   );
