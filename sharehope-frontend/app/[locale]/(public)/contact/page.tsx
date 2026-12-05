@@ -18,7 +18,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <PublicPageHeader title={french ? "Contactez-nous" : "Contact us"} subtitle={french ? "Nous sommes là pour vous aider à trouver la meilleure façon de participer." : "We’re here to help you find the right way to get involved."} />
+      <PublicPageHeader align="center" title={french ? "Contactez-nous" : "Contact us"} subtitle={french ? "Nous sommes là pour vous aider à trouver la meilleure façon de participer." : "We’re here to help you find the right way to get involved."} />
       <section className="bg-[#FAF7F2] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.35fr_.85fr] lg:items-start">
           <ContactForm locale={locale} contactEmail={email} />
