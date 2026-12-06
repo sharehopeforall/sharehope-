@@ -19,11 +19,12 @@ function adminDestination(request: NextRequest, pathname = request.nextUrl.pathn
 export default function proxy(request: NextRequest) {
   const hostname = request.nextUrl.hostname.toLowerCase();
   const pathname = request.nextUrl.pathname;
+  const visualEditorPreview = request.nextUrl.searchParams.get("visualEditor") === "1";
 
   if (hostname === adminHostname) {
     if (pathname === "/") return NextResponse.redirect(adminDestination(request, "/en/admin/login"));
     const locale = pathname.match(localeRoot)?.[1];
-    if (locale) return NextResponse.redirect(adminDestination(request, `/${locale}/admin/login`));
+    if (locale && !visualEditorPreview) return NextResponse.redirect(adminDestination(request, `/${locale}/admin/login`));
   }
 
   if (publicHostnames.has(hostname) && localizedAdminPath.test(pathname)) {
