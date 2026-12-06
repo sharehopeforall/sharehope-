@@ -64,7 +64,7 @@ const content = {
         initiatives: [
           "Mobile Medical Clinic Operations & Maternal Emergency Care",
           "Nutritional Support Packages & Emergency Meal Programs",
-          "Community Water Well Maintenance & Hygiene Workshops",
+          "Health Education & Hygiene Workshops",
         ],
         buttonText: "Learn more",
         imageAlt: "Health & Wellness",
@@ -135,7 +135,7 @@ const content = {
         initiatives: [
           "Cliniques médicales mobiles et soins maternels d'urgence",
           "Colis alimentaires et programmes de repas d'urgence",
-          "Entretien de puits communautaires et ateliers d'hygiène",
+          "Éducation à la santé et ateliers d'hygiène",
         ],
         buttonText: "En savoir plus",
         imageAlt: "Santé et bien-être",

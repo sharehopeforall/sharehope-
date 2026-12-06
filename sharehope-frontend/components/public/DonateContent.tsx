@@ -38,7 +38,7 @@ const copy = {
     impacts: {
       15: { monthly: "Provides durable aid for 2 families every year.", once: "Provides essential school supplies for 1 child." },
       30: { monthly: "Provides durable aid for 4 families every year.", once: "Provides water filtration for 2 households." },
-      60: { monthly: "Provides durable aid for 8 families every year.", once: "Funds vocational training for a young adult." },
+      60: { monthly: "Provides durable aid for children every year.", once: "Funds vocational training for a young adult." },
       120: { monthly: "Provides durable aid for 16 families every year.", once: "Sponsors school tuition for 4 students." },
     },
     impactCustom: "Your support helps communities thrive.",
@@ -88,7 +88,7 @@ const copy = {
     impacts: {
       15: { monthly: "Offre une aide durable à 2 familles chaque année.", once: "Fournit le matériel scolaire essentiel à 1 enfant." },
       30: { monthly: "Offre une aide durable à 4 familles chaque année.", once: "Fournit la filtration d'eau à 2 foyers." },
-      60: { monthly: "Offre une aide durable à 8 familles chaque année.", once: "Finance la formation professionnelle d'un jeune adulte." },
+      60: { monthly: "Offre une aide durable aux enfants chaque année.", once: "Finance la formation professionnelle d'un jeune adulte." },
       120: { monthly: "Offre une aide durable à 16 familles chaque année.", once: "Parraine les frais de scolarité de 4 élèves." },
     },
     impactCustom: "Votre soutien aide les communautés à prospérer.",
