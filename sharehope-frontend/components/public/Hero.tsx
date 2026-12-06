@@ -262,7 +262,7 @@ export default function Hero({
       <section className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-[#E9D9C9] bg-[url('/images/sharehope-mobile-hero.png')] bg-cover bg-top text-brand-navy selection:bg-[#FFC72C] selection:text-[#121212] lg:hidden">
         <Image src="/images/sharehope-mobile-hero.png" alt="A smiling child supported by ShareHope" fill priority unoptimized sizes="100vw" className="translate-y-10 scale-[1.12] object-cover object-top" />
         <div className="relative z-10 flex min-h-[390px] flex-col items-center justify-center px-5 py-14 text-center">
-          <h1 className="mx-auto max-w-[350px] text-balance font-serif text-[3.35rem] font-semibold leading-[0.98] tracking-[-0.035em] text-brand-navy">{mobileHeadline}</h1>
+          <h1 className={`mx-auto max-w-[350px] text-balance font-serif ${locale === "fr" ? "text-[2.75rem]" : "text-[3.35rem]"} font-semibold leading-[0.98] tracking-[-0.035em] text-brand-navy`}>{mobileHeadline}</h1>
           {editor ? (
             <div className="mx-auto mt-8 inline-flex min-h-16 items-center rounded-md bg-[#FFC72C] px-9 text-base font-black uppercase tracking-[0.15em] text-brand-navy">{mobileButton}</div>
           ) : (
