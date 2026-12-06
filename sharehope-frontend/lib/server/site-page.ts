@@ -12,7 +12,7 @@ export interface ManagedPageContent {
 
 const backendUrl = process.env.BACKEND_URL ?? "http://localhost:8080";
 
-export const SITE_URL = "https://sharehopeforall.org";
+export const SITE_URL = "https://www.sharehopeforall.org";
 export const DEFAULT_SOCIAL_IMAGE = "/images/sharehope-social.jpg";
 
 export function defaultSiteDescription(locale: string): string {
