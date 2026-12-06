@@ -17,14 +17,28 @@ export interface InviteUserResult {
   emailSent: boolean;
 }
 
-/**
- * The backend currently only exposes the invite endpoint for admin user
- * management (POST /api/admin/users/invite, SUPER_ADMIN only). There is no
- * GET /users/me, GET /users, PUT /users/{id} or DELETE /users/{id} yet.
- */
+export type AdminUserStatus = "INVITED" | "ACTIVE" | "DISABLED";
+
+export interface AdminUserRecord {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: AdminRole;
+  status: AdminUserStatus;
+  invitedAt: string | null;
+  activatedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  currentUser: boolean;
+}
+
 export const usersApi = {
+  list: () => apiClient.get<AdminUserRecord[]>("/admin/users"),
   invite: (data: InviteUserInput) =>
     apiClient.post<InviteUserResult>("/admin/users/invite", data),
   resendInvitation: (userId: string) =>
     apiClient.post<{ message: string }>(`/admin/users/${userId}/resend-invitation`),
+  updateAccess: (userId: string, role: AdminRole, status: AdminUserStatus) =>
+    apiClient.patch<AdminUserRecord>(`/admin/users/${userId}/access`, { role, status }),
 };

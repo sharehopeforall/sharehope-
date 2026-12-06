@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { CheckCircle2, Eye, EyeOff, FilePenLine, Loader2, MailPlus, ShieldCheck, UserRoundPlus } from "lucide-react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { CheckCircle2, Eye, EyeOff, FilePenLine, Loader2, MailPlus, RefreshCw, ShieldCheck, UserCheck, UserRoundPlus, UserX } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { useCurrentUser } from "@/hooks/useAuth";
-import { usersApi, type InviteUserResult } from "@/lib/api/users";
+import { usersApi, type AdminUserRecord, type AdminUserStatus, type InviteUserResult } from "@/lib/api/users";
 import { authApi } from "@/lib/api/auth";
 import type { AdminRole } from "@/types/user";
 import { useRouter } from "@/i18n/navigation";
@@ -23,6 +23,54 @@ export default function AdminUsersPage() {
   const [emailChangePending, setEmailChangePending] = useState(false);
   const [emailChangeError, setEmailChangeError] = useState("");
   const [showEmailPassword, setShowEmailPassword] = useState(false);
+  const [administrators, setAdministrators] = useState<AdminUserRecord[]>([]);
+  const [usersLoading, setUsersLoading] = useState(true);
+  const [usersError, setUsersError] = useState("");
+  const [accessPending, setAccessPending] = useState<string | null>(null);
+
+  const loadAdministrators = useCallback(async () => {
+    setUsersLoading(true); setUsersError("");
+    try { setAdministrators(await usersApi.list()); }
+    catch (reason) { setUsersError(reason instanceof Error ? reason.message : "Administrators could not be loaded."); }
+    finally { setUsersLoading(false); }
+  }, []);
+
+  useEffect(() => {
+    if (currentUser?.role !== "SUPER_ADMIN") return;
+
+    let cancelled = false;
+    usersApi.list()
+      .then((records) => {
+        if (!cancelled) setAdministrators(records);
+      })
+      .catch((reason) => {
+        if (!cancelled) {
+          setUsersError(reason instanceof Error ? reason.message : "Administrators could not be loaded.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setUsersLoading(false);
+      });
+
+    return () => { cancelled = true; };
+  }, [currentUser?.role]);
+
+  const changeAccess = async (administrator: AdminUserRecord, role: AdminRole, status: AdminUserStatus) => {
+    setAccessPending(administrator.id); setUsersError("");
+    try {
+      const updated = await usersApi.updateAccess(administrator.id, role, status);
+      setAdministrators((current) => current.map((item) => item.id === updated.id ? updated : item));
+    } catch (reason) {
+      setUsersError(reason instanceof Error ? reason.message : "Administrator access could not be updated.");
+    } finally { setAccessPending(null); }
+  };
+
+  const resendExistingInvitation = async (administrator: AdminUserRecord) => {
+    setAccessPending(administrator.id); setUsersError("");
+    try { await usersApi.resendInvitation(administrator.id); }
+    catch (reason) { setUsersError(reason instanceof Error ? reason.message : "The invitation could not be resent."); }
+    finally { setAccessPending(null); }
+  };
 
   const changeEmail = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -50,6 +98,7 @@ export default function AdminUsersPage() {
         role,
       });
       setResult(invitation);
+      void loadAdministrators();
       formElement.reset();
       setRole("CONTENT_EDITOR");
     } catch (reason) {
@@ -93,10 +142,31 @@ export default function AdminUsersPage() {
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-brand-green"><UserRoundPlus size={20} aria-hidden="true" /></div>
             <h2 className="mt-4 font-semibold text-brand-navy">Signed-in administrator</h2>
             <p className="mt-3 text-sm font-bold text-slate-800">{currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : "Loading…"}</p>
-            {currentUser && <><p className="mt-1 break-all text-xs text-slate-500">{currentUser.email}</p><span className="mt-4 inline-flex rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">{currentUser.role === "SUPER_ADMIN" ? "Super Administrator" : "Content Editor"}</span><button type="button" onClick={() => { setEditingEmail((value) => !value); setEmailChangeError(""); setShowEmailPassword(false); }} className="mt-4 block text-xs font-bold text-brand-navy underline">{editingEmail ? "Cancel email change" : "Change email address"}</button>{editingEmail && <form onSubmit={changeEmail} className="mt-4 space-y-3 border-t border-slate-200 pt-4"><label className="block text-xs font-semibold text-brand-navy">New email<input name="newEmail" type="email" required defaultValue="kristyn@sharehopeforall.org" autoComplete="email" className={fieldClass} /></label><label className="block text-xs font-semibold text-brand-navy">Current password<span className="relative mt-2 block"><input name="currentPassword" type={showEmailPassword ? "text" : "password"} required autoComplete="current-password" className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 pr-11 text-sm font-normal text-brand-navy outline-none focus:border-brand-green focus:ring-4 focus:ring-brand-green/10"/><button type="button" onClick={() => setShowEmailPassword((visible) => !visible)} aria-label={showEmailPassword ? "Hide current password" : "Show current password"} className="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-brand-navy">{showEmailPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></span></label>{emailChangeError && <p role="alert" className="text-xs font-semibold text-red-700">{emailChangeError}</p>}<button disabled={emailChangePending} className="h-10 w-full rounded-lg bg-brand-navy text-xs font-bold text-white disabled:opacity-50">{emailChangePending ? "Updating…" : "Update email and sign out"}</button></form>}</>}
+            {currentUser && <><p className="mt-1 break-all text-xs text-slate-500">{currentUser.email}</p><span className="mt-4 inline-flex rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">{currentUser.role === "SUPER_ADMIN" ? "Super Administrator" : "Content Editor"}</span><button type="button" onClick={() => { setEditingEmail((value) => !value); setEmailChangeError(""); setShowEmailPassword(false); }} className="mt-4 block text-xs font-bold text-brand-navy underline">{editingEmail ? "Cancel email change" : "Change email address"}</button>{editingEmail && <form onSubmit={changeEmail} className="mt-4 space-y-3 border-t border-slate-200 pt-4"><label className="block text-xs font-semibold text-brand-navy">New email<input name="newEmail" type="email" required defaultValue={currentUser.email} autoComplete="email" className={fieldClass} /></label><label className="block text-xs font-semibold text-brand-navy">Current password<span className="relative mt-2 block"><input name="currentPassword" type={showEmailPassword ? "text" : "password"} required autoComplete="current-password" className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 pr-11 text-sm font-normal text-brand-navy outline-none focus:border-brand-green focus:ring-4 focus:ring-brand-green/10"/><button type="button" onClick={() => setShowEmailPassword((visible) => !visible)} aria-label={showEmailPassword ? "Hide current password" : "Show current password"} className="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-brand-navy">{showEmailPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></span></label>{emailChangeError && <p role="alert" className="text-xs font-semibold text-red-700">{emailChangeError}</p>}<button disabled={emailChangePending} className="h-10 w-full rounded-lg bg-brand-navy text-xs font-bold text-white disabled:opacity-50">{emailChangePending ? "Updating…" : "Update email and sign out"}</button></form>}</>}
           </div>
           <div className="rounded-2xl bg-brand-navy p-6 text-white"><h2 className="font-semibold">Choose roles carefully</h2><p className="mt-2 text-sm leading-6 text-white/70">Only Super Administrators can invite users or publish website changes. Give this role only to trusted account owners.</p></div>
         </aside>
+
+        <section className="lg:col-span-2">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div><p className="font-mono-spaced text-[11px] font-bold uppercase tracking-[.2em] text-brand-green">Authorized access</p><h2 className="font-serif mt-2 text-3xl font-semibold text-brand-navy">Administrators</h2><p className="mt-2 text-sm text-slate-600">People who can sign in to the ShareHope administration portal.</p></div>
+            <button type="button" onClick={() => void loadAdministrators()} disabled={usersLoading} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-brand-navy shadow-sm disabled:opacity-50"><RefreshCw size={16} className={usersLoading ? "animate-spin" : ""} />Refresh</button>
+          </div>
+          {usersError && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">{usersError}</p>}
+          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            {usersLoading ? <div className="flex items-center justify-center gap-2 p-10 text-sm text-slate-500"><Loader2 className="animate-spin" size={18} />Loading administrators…</div> : administrators.length === 0 ? <p className="p-10 text-center text-sm text-slate-500">No administrator accounts were found.</p> : <div className="divide-y divide-slate-100">{administrators.map((administrator) => {
+              const busy = accessPending === administrator.id;
+              const date = administrator.activatedAt ?? administrator.invitedAt ?? administrator.createdAt;
+              return <article key={administrator.id} className="grid gap-4 p-5 md:grid-cols-[minmax(220px,1.4fr)_150px_180px_auto] md:items-center">
+                <div className="min-w-0"><div className="flex items-center gap-2"><h3 className="truncate font-bold text-brand-navy">{administrator.firstName} {administrator.lastName}</h3>{administrator.currentUser && <span className="rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-bold uppercase text-brand-green">You</span>}</div><p className="mt-1 truncate text-sm text-slate-500">{administrator.email}</p><p className="mt-1 text-xs text-slate-400">{administrator.status === "INVITED" ? "Invited" : "Joined"} {new Date(date).toLocaleDateString()}</p></div>
+                <span className={`w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase ${administrator.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : administrator.status === "INVITED" ? "bg-amber-100 text-amber-800" : "bg-slate-200 text-slate-700"}`}>{administrator.status.toLowerCase()}</span>
+                <select aria-label={`Role for ${administrator.firstName} ${administrator.lastName}`} value={administrator.role} disabled={busy || administrator.currentUser} onChange={(event) => void changeAccess(administrator, event.target.value as AdminRole, administrator.status)} className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-brand-navy disabled:bg-slate-50 disabled:text-slate-400"><option value="CONTENT_EDITOR">Content Editor</option><option value="SUPER_ADMIN">Super Administrator</option></select>
+                <div className="flex justify-start md:justify-end">{administrator.status === "INVITED" ? <button type="button" disabled={busy} onClick={() => void resendExistingInvitation(administrator)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-brand-navy disabled:opacity-50">{busy ? "Sending…" : "Resend invite"}</button> : administrator.currentUser ? <span className="text-xs font-semibold text-slate-400">Current session</span> : administrator.status === "ACTIVE" ? <button type="button" disabled={busy} onClick={() => { if (window.confirm(`Suspend access for ${administrator.firstName} ${administrator.lastName}? Their existing sessions will be revoked.`)) void changeAccess(administrator, administrator.role, "DISABLED"); }} className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700 disabled:opacity-50"><UserX size={14} />Suspend</button> : <button type="button" disabled={busy} onClick={() => void changeAccess(administrator, administrator.role, "ACTIVE")} className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-800 disabled:opacity-50"><UserCheck size={14} />Reactivate</button>}</div>
+              </article>;
+            })}</div>}
+          </div>
+          <p className="mt-3 text-xs leading-5 text-slate-500">Role and status changes revoke existing sessions. Your own access cannot be changed here, and the final active Super Administrator is protected.</p>
+        </section>
       </main>
     </>
   );

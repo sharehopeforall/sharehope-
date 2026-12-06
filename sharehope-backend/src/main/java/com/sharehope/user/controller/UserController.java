@@ -2,6 +2,8 @@ package com.sharehope.user.controller;
 
 import com.sharehope.exception.ResourceNotFoundException;
 import com.sharehope.user.dto.InviteUserRequest;
+import com.sharehope.user.dto.AdminUserResponse;
+import com.sharehope.user.dto.UpdateUserAccessRequest;
 import com.sharehope.user.model.User;
 import com.sharehope.user.repository.UserRepository;
 import com.sharehope.user.service.InviteUserResult;
@@ -14,6 +16,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -26,6 +29,11 @@ public class UserController {
     public UserController(UserService userService, UserRepository userRepository) {
         this.userService = userService;
         this.userRepository = userRepository;
+    }
+
+    @GetMapping
+    public List<AdminUserResponse> listUsers(@AuthenticationPrincipal Jwt jwt) {
+        return userService.listUsers(UUID.fromString(jwt.getSubject()));
     }
 
     @PostMapping("/invite")
@@ -57,6 +65,15 @@ public class UserController {
         if (!sent) return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                 .body(Map.of("message", "Invitation saved, but the email provider rejected delivery."));
         return ResponseEntity.ok(Map.of("message", "Invitation resent."));
+    }
+
+    @PatchMapping("/{userId}/access")
+    public AdminUserResponse updateAccess(
+            @PathVariable UUID userId,
+            @Valid @RequestBody UpdateUserAccessRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return userService.updateAccess(userId, request, UUID.fromString(jwt.getSubject()));
     }
 
     private User currentUser(Jwt jwt) {

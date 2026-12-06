@@ -3,8 +3,11 @@ package com.sharehope.user.service;
 import com.sharehope.exception.ResourceAlreadyExistsException;
 import com.sharehope.exception.ResourceNotFoundException;
 import com.sharehope.role.model.Role;
+import com.sharehope.role.model.AdminRole;
 import com.sharehope.role.repository.RoleRepository;
+import com.sharehope.user.dto.AdminUserResponse;
 import com.sharehope.user.dto.InviteUserRequest;
+import com.sharehope.user.dto.UpdateUserAccessRequest;
 import com.sharehope.user.model.User;
 import com.sharehope.user.model.UserStatus;
 import com.sharehope.user.repository.UserRepository;
@@ -20,6 +23,7 @@ import java.time.OffsetDateTime;
 import java.util.Base64;
 import java.util.HashSet;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -114,6 +118,76 @@ public class UserService {
         user.setUpdatedAt(now);
         userRepository.save(user);
         return notifications.sendAdminInvitation(user, rawToken);
+    }
+
+    @Transactional(readOnly = true)
+    public List<AdminUserResponse> listUsers(UUID currentUserId) {
+        return userRepository.findAllByOrderByCreatedAtAsc().stream()
+                .map(user -> response(user, currentUserId))
+                .toList();
+    }
+
+    @Transactional
+    public AdminUserResponse updateAccess(UUID userId, UpdateUserAccessRequest request, UUID currentUserId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Administrator not found."));
+        String currentRole = roleName(user);
+        boolean accessChanged = !currentRole.equals(request.role().name()) || user.getStatus() != request.status();
+
+        if (userId.equals(currentUserId) && accessChanged) {
+            throw new IllegalArgumentException("You cannot change your own administrator access.");
+        }
+        if (user.getStatus() == UserStatus.INVITED && request.status() != UserStatus.INVITED) {
+            throw new IllegalArgumentException("Pending invitations must be accepted or resent before their status can change.");
+        }
+        if (user.getStatus() != UserStatus.INVITED && request.status() == UserStatus.INVITED) {
+            throw new IllegalArgumentException("An existing administrator cannot be returned to invited status.");
+        }
+        if (user.getStatus() == UserStatus.ACTIVE
+                && AdminRole.SUPER_ADMIN.name().equals(currentRole)
+                && (request.status() != UserStatus.ACTIVE || request.role() != AdminRole.SUPER_ADMIN)) {
+            List<User> activeOwners = userRepository.findByStatusAndRoleForUpdate(
+                    UserStatus.ACTIVE,
+                    AdminRole.SUPER_ADMIN.name()
+            );
+            if (activeOwners.size() <= 1) {
+                throw new IllegalArgumentException("The final active Super Administrator cannot be demoted or suspended.");
+            }
+        }
+
+        if (!currentRole.equals(request.role().name())) {
+            Role role = roleRepository.findByName(request.role().name())
+                    .orElseThrow(() -> new ResourceNotFoundException("Role not found: " + request.role().name()));
+            user.getRoles().clear();
+            user.getRoles().add(role);
+        }
+        if (user.getStatus() != request.status()) user.setStatus(request.status());
+        if (accessChanged) user.setSessionVersion(user.getSessionVersion() + 1);
+        user.setUpdatedAt(OffsetDateTime.now());
+        return response(userRepository.save(user), currentUserId);
+    }
+
+    private AdminUserResponse response(User user, UUID currentUserId) {
+        return new AdminUserResponse(
+                user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail(),
+                roleName(user),
+                user.getStatus(),
+                user.getInvitedAt(),
+                user.getActivatedAt(),
+                user.getCreatedAt(),
+                user.getUpdatedAt(),
+                user.getId().equals(currentUserId)
+        );
+    }
+
+    private String roleName(User user) {
+        return user.getRoles().stream()
+                .findFirst()
+                .map(Role::getName)
+                .orElseThrow(() -> new IllegalStateException("Administrator does not have an assigned role."));
     }
 
     private String generateSecureToken() {
