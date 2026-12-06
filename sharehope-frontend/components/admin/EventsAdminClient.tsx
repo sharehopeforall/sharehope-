@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CalendarCheck, Eye, LayoutTemplate, List, Plus, Search, TicketCheck } from "lucide-react";
+import { CalendarCheck, Eye, ImagePlus, LayoutTemplate, List, Plus, Search, TicketCheck } from "lucide-react";
 import { EventRegistrationsPanel } from "@/components/admin/EventRegistrationsPanel";
 import EventsContent from "@/components/public/EventsContent";
 import { useAdminEvents, useCreateEvent, useDeleteEvent, useUpdateEvent } from "@/hooks/useEvents";
@@ -26,7 +26,7 @@ function EventEditor({ event, order, onSave, onCancel, busy }: { event?: AdminEv
   const [status, setStatus] = useState<EventInput["status"]>(event?.status ?? "DRAFT");
   const [featured, setFeatured] = useState(event?.featured ?? false);
   const [capacity, setCapacity] = useState(event?.capacity?.toString() ?? "");
-  const [imageUrl, setImageUrl] = useState(event?.imageUrl ?? "/images/hero-placeholders/children-school.png");
+  const [imageUrl, setImageUrl] = useState(event?.imageUrl ?? "");
   const [content, setContent] = useState(event?.en ?? blankContent());
   const [enableRsvp, setEnableRsvp] = useState(event?.enableRsvp ?? true);
   const [enableDonate, setEnableDonate] = useState(event?.enableDonate ?? true);
@@ -38,7 +38,7 @@ function EventEditor({ event, order, onSave, onCancel, busy }: { event?: AdminEv
   const hasAction = enableRsvp || enableDonate || enableVolunteer;
 
   return (
-    <form onSubmit={(submitEvent) => { submitEvent.preventDefault(); if (!hasAction) return; try { setValidationError(""); const normalizedStart = zonedLocalToIso(startAt, timezone); const normalizedEnd = endAt ? zonedLocalToIso(endAt, timezone) : null; if (normalizedEnd && new Date(normalizedEnd) <= new Date(normalizedStart)) throw new Error("The end time must be after the start time."); if ((category === "in-person" || category === "hybrid") && !location.trim()) throw new Error("A location is required for in-person and hybrid events."); if ((category === "virtual" || category === "hybrid") && !/^https:\/\//i.test(virtualUrl.trim())) throw new Error("A secure HTTPS meeting URL is required for virtual and hybrid events."); if (enableVolunteer && !content.roles.some((role) => role.trim())) throw new Error("Add at least one volunteer role."); onSave({ slug, category, startAt: normalizedStart, endAt: normalizedEnd, timezone, location: location.trim() || null, virtualUrl: virtualUrl.trim() || null, imageUrl, displayOrder: event?.displayOrder ?? order, status, featured, highlighted: false, capacity: capacity ? Number(capacity) : null, enableRsvp, enableDonate, enableVolunteer, en: content, fr: content }); } catch (error) { setValidationError(error instanceof Error ? error.message : "Check the event details."); } }} className="overflow-hidden rounded-2xl border bg-white shadow-sm">
+    <form onSubmit={(submitEvent) => { submitEvent.preventDefault(); if (!hasAction) return; try { setValidationError(""); const normalizedStart = zonedLocalToIso(startAt, timezone); const normalizedEnd = endAt ? zonedLocalToIso(endAt, timezone) : null; if (normalizedEnd && new Date(normalizedEnd) <= new Date(normalizedStart)) throw new Error("The end time must be after the start time."); if ((category === "in-person" || category === "hybrid") && !location.trim()) throw new Error("A location is required for in-person and hybrid events."); if ((category === "virtual" || category === "hybrid") && !/^https:\/\//i.test(virtualUrl.trim())) throw new Error("A secure HTTPS meeting URL is required for virtual and hybrid events."); if (enableVolunteer && !content.roles.some((role) => role.trim())) throw new Error("Add at least one volunteer role."); onSave({ slug, category, startAt: normalizedStart, endAt: normalizedEnd, timezone, location: location.trim() || null, virtualUrl: virtualUrl.trim() || null, imageUrl: imageUrl || null, displayOrder: event?.displayOrder ?? order, status, featured, highlighted: false, capacity: capacity ? Number(capacity) : null, enableRsvp, enableDonate, enableVolunteer, en: content, fr: content }); } catch (error) { setValidationError(error instanceof Error ? error.message : "Check the event details."); } }} className="overflow-hidden rounded-2xl border bg-white shadow-sm">
       <header className="flex flex-wrap items-center gap-3 border-b bg-slate-50 px-6 py-4">
         <div><h2 className="font-serif text-2xl font-bold text-brand-navy">{event ? "Edit event" : "Create event"}</h2><p className="text-sm text-slate-500">One-language editor · translations can be added later</p></div>
         <select value={status} onChange={(changeEvent) => setStatus(changeEvent.target.value as EventInput["status"])} className="ml-auto rounded-lg border px-3 py-2 text-sm"><option>DRAFT</option><option>PUBLISHED</option><option>CANCELLED</option><option>ARCHIVED</option></select>
@@ -49,7 +49,7 @@ function EventEditor({ event, order, onSave, onCancel, busy }: { event?: AdminEv
           <section>
             <h3 className="text-sm font-bold uppercase tracking-wider text-brand-navy">Event image</h3>
             <input ref={file} type="file" accept="image/*" className="hidden" onChange={(changeEvent) => { const selected = changeEvent.target.files?.[0]; changeEvent.target.value = ""; if (selected) upload.mutate(selected, { onSuccess: (result) => setImageUrl(result.url) }); }} />
-            <button type="button" onClick={() => file.current?.click()} className="relative mt-3 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-100"><Image src={imageUrl} alt="Event preview" fill className="object-cover" /><span className="absolute inset-x-0 bottom-0 bg-black/65 p-2 text-sm font-semibold text-white">{upload.isPending ? "Uploading…" : "Replace image"}</span></button>
+            <button type="button" onClick={() => file.current?.click()} className="relative mt-3 grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-500 transition hover:border-brand-green hover:text-brand-green">{imageUrl ? <><Image src={imageUrl} alt="Event preview" fill className="object-cover" /><span className="absolute inset-x-0 bottom-0 bg-black/65 p-2 text-sm font-semibold text-white">{upload.isPending ? "Uploading…" : "Replace image"}</span></> : <span className="text-center text-sm font-semibold"><ImagePlus className="mx-auto mb-2 size-7" />{upload.isPending ? "Uploading…" : "Upload event image"}</span>}</button>
             <label className="mt-3 block text-sm font-medium">Image description<input value={content.imageAlt} onChange={(changeEvent) => patchContent({ imageAlt: changeEvent.target.value })} className={field} /></label>
           </section>
 
