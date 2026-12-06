@@ -234,7 +234,7 @@ export default function Hero({
   const mobileHeadline = locale === "fr"
     ? "Un avenir meilleur commence ici."
     : "A brighter future starts here.";
-  const mobileButton = locale === "fr" ? "DONNEZ DE L’ESPOIR" : "GIVE TODAY";
+  const mobileButton = locale === "fr" ? "FAIRE UN DON" : "GIVE TODAY";
 
   const handleSelectPreset = (selectedAmount: number): void => {
     setAmount(selectedAmount);
