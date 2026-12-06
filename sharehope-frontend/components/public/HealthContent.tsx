@@ -51,7 +51,7 @@ const copy = {
     pledgeTitle: "Where your gift goes",
     pledges: [
       { amount: "$25", impact: "provides vaccinations for a child" },
-      { amount: "$50", impact: "funds a mobile clinic visit for a family" },
+      { amount: "$50", impact: "supports maternal care and essential supplies for a family" },
       { amount: "$120", impact: "helps maintain a community water well" },
     ],
   },
@@ -96,7 +96,7 @@ const copy = {
     pledgeTitle: "Où va votre don",
     pledges: [
       { amount: "25 $", impact: "offre les vaccins d'un enfant" },
-      { amount: "50 $", impact: "finance une visite de clinique mobile pour une famille" },
+      { amount: "50 $", impact: "soutient les soins maternels et fournit des produits essentiels à une famille" },
       { amount: "120 $", impact: "aide à entretenir un puits communautaire" },
     ],
   },
@@ -131,7 +131,7 @@ export default function HealthContent({ locale }: { locale: string }) {
           </div>
         </div>
         <div className="relative min-h-[320px] lg:min-h-[640px]">
-          <Image data-visual-key="health-hero-image" src={images.hero} alt="Community members receiving care at a mobile clinic" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image data-visual-key="health-hero-image" src={images.hero} alt="A healthcare provider supporting community health" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 

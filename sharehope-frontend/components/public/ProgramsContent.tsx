@@ -60,9 +60,9 @@ const content = {
         id: "health",
         title: "Health & Wellness",
         description:
-          "A healthy community is a thriving community. We partner with local healthcare providers to host mobile medical clinics, distribute nutritional support packages to families in need, and provide vital wellness and clean water education to prevent disease.",
+          "A healthy community is a thriving community. We support maternal care, distribute nutritional support packages to families in need, and provide vital wellness and clean water education to prevent disease.",
         initiatives: [
-          "Mobile Medical Clinic Operations & Maternal Emergency Care",
+          "Maternal Care & Family Wellness Support",
           "Nutritional Support Packages & Emergency Meal Programs",
           "Health Education & Hygiene Workshops",
         ],
@@ -131,9 +131,9 @@ const content = {
         id: "health",
         title: "Santé et bien-être",
         description:
-          "Une communauté en santé est une communauté florissante. Nous collaborons avec des fournisseurs de soins locaux pour organiser des cliniques médicales mobiles, distribuer des colis alimentaires aux familles dans le besoin et offrir une éducation essentielle sur le bien-être et l'eau potable afin de prévenir les maladies.",
+          "Une communauté en santé est une communauté florissante. Nous soutenons les soins maternels, distribuons des colis alimentaires aux familles dans le besoin et offrons une éducation essentielle sur le bien-être et l'eau potable afin de prévenir les maladies.",
         initiatives: [
-          "Cliniques médicales mobiles et soins maternels d'urgence",
+          "Soins maternels et soutien au bien-être familial",
           "Colis alimentaires et programmes de repas d'urgence",
           "Éducation à la santé et ateliers d'hygiène",
         ],

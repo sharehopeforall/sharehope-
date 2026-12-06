@@ -98,10 +98,10 @@ const content = {
       },
       {
         cardLabel: "HEALTHCARE & AID",
-        cardLocation: "Blantyre, Malawi • Mobile Medical Care",
-        title: "Mobile Healthcare & Emergency Aid",
-        location: "Blantyre, Malawi • Healthcare & Aid",
-        desc: "Mobile health clinics providing vaccinations, maternal care, and essential nutrition kits across 14 rural village clusters.",
+        cardLocation: "Blantyre, Malawi • Maternal Care",
+        title: "Maternal Health & Family Aid",
+        location: "Blantyre, Malawi • Maternal Health & Aid",
+        desc: "Supporting maternal care, health education, and essential nutrition assistance for families in rural communities.",
       },
     ],
     modal: {
@@ -178,10 +178,10 @@ const content = {
       },
       {
         cardLabel: "SANTÉ ET AIDE",
-        cardLocation: "Blantyre, Malawi • Soins médicaux mobiles",
-        title: "Soins de santé mobiles et aide d'urgence",
-        location: "Blantyre, Malawi • Santé et aide",
-        desc: "Des cliniques mobiles offrant vaccination, soins maternels et trousses nutritionnelles essentielles dans 14 groupes de villages ruraux.",
+        cardLocation: "Blantyre, Malawi • Soins maternels",
+        title: "Santé maternelle et aide aux familles",
+        location: "Blantyre, Malawi • Santé maternelle et aide",
+        desc: "Soutien aux soins maternels, à l'éducation sanitaire et à l'aide nutritionnelle essentielle pour les familles des communautés rurales.",
       },
     ],
     modal: {

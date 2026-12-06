@@ -264,7 +264,7 @@ export default function Navbar({ managed }: { managed?: ManagedPageContent | nul
                 </section>
               </div>
 
-              <Link href="/donate" onClick={closeMenus} className="mt-4 flex min-h-14 items-center justify-center rounded-xl bg-brand-orange px-6 text-center text-sm font-black uppercase tracking-[0.12em] text-white shadow-[0_8px_22px_rgba(240,90,36,0.28)] transition active:scale-[0.98]">{setting("donateLabel", t("donate"))}</Link>
+              <Link href="/donate" onClick={closeMenus} className="mt-4 flex min-h-14 items-center justify-center rounded-xl bg-brand-orange px-6 text-center text-sm font-black uppercase tracking-[0.12em] text-white shadow-[0_8px_22px_rgba(240,90,36,0.28)] transition active:scale-[0.98]">{locale === "fr" ? setting("donateLabel", t("donate")) : "Donate Today"}</Link>
             </div>
           </nav>
         </>
