@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { copy } from "@/components/public/blog-data";
 import { getPublicBlogPost, getPublicBlogPosts } from "@/lib/server/public-blog";
+import { DEFAULT_SOCIAL_IMAGE } from "@/lib/server/site-page";
 import type { PublicBlogPost } from "@/types/blog";
 
 function builtInPosts(locale: string): PublicBlogPost[] {
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params; const post = await findPost(locale, slug);
   if (!post) return { title: "Story not found | ShareHope" };
   const title = post.seoTitle || `${post.title} | ShareHope`; const description = post.seoDescription || post.excerpt;
-  return { title, description, alternates: { canonical: `/${locale}/blog/${post.slug}` }, openGraph: { type: "article", title, description, publishedTime: post.publishedAt, authors: post.authorName ? [post.authorName] : undefined, images: post.coverImageUrl ? [{ url: post.coverImageUrl, alt: post.imageAlt }] : undefined } };
+  return { title, description, alternates: { canonical: `/${locale}/blog/${post.slug}` }, openGraph: { type: "article", title, description, publishedTime: post.publishedAt, authors: post.authorName ? [post.authorName] : undefined, images: [{ url: post.coverImageUrl || DEFAULT_SOCIAL_IMAGE, alt: post.imageAlt || "ShareHope" }] }, twitter: { card: "summary_large_image", title, description, images: [post.coverImageUrl || DEFAULT_SOCIAL_IMAGE] } };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
