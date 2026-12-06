@@ -16,9 +16,12 @@ const pages = [
 type VisualSelection = { selector: string; type: VisualPatch["type"]; value: string; href?: string; tag: string };
 type PreviewMessage = { source: "sharehope-preview"; session?: string; action: "ready" | "patch" | "select" | "navigate" | "error"; patch?: VisualPatch; path?: string; selection?: VisualSelection; message?: string };
 const widths = { desktop: "100%", tablet: "820px", mobile: "390px" } as const;
+const DESKTOP_PREVIEW_WIDTH = 1280;
 
 export function VisualSiteEditor() {
   const iframe = useRef<HTMLIFrameElement>(null);
+  const frameBox = useRef<HTMLDivElement>(null);
+  const [frameBoxWidth, setFrameBoxWidth] = useState(0);
   const loadVersion = useRef(0);
   const versionRef = useRef(0);
   const identityRef = useRef("en:/");
@@ -42,6 +45,14 @@ export function VisualSiteEditor() {
   const frameUrl = `/${locale}${path === "/" ? "" : path}?visualEditor=1&visualEditorSession=${encodeURIComponent(previewSession)}`;
 
   useEffect(() => { identityRef.current = previewSession; }, [previewSession]);
+  useEffect(() => {
+    const box = frameBox.current;
+    if (!box) return;
+    const observer = new ResizeObserver(([entry]) => setFrameBoxWidth(entry.contentRect.width));
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+  const frameScale = viewport === "desktop" && frameBoxWidth > 0 && frameBoxWidth < DESKTOP_PREVIEW_WIDTH ? frameBoxWidth / DESKTOP_PREVIEW_WIDTH : 1;
 
   const send = useCallback((message: object) => iframe.current?.contentWindow?.postMessage({ source: "sharehope-editor", session: previewSession, ...message }, window.location.origin), [previewSession]);
   const load = useCallback(async () => {
@@ -254,13 +265,14 @@ export function VisualSiteEditor() {
     )}
 
     <div className="flex min-h-0 flex-1 justify-center overflow-auto p-5">
-        <div style={{ width: widths[viewport] }} className="h-full min-h-[620px] max-w-full overflow-hidden rounded-lg bg-white shadow-2xl transition-[width] duration-300">
+        <div ref={frameBox} style={{ width: widths[viewport] }} className="h-full min-h-[620px] max-w-full overflow-hidden rounded-lg bg-white shadow-2xl transition-[width] duration-300">
           <iframe
             key={frameUrl}
             ref={iframe}
             title={`${path} visual editor`}
             src={frameUrl}
             onLoad={() => send({ action: "hydrate", patches: patchesRef.current })}
+            style={frameScale < 1 ? { width: DESKTOP_PREVIEW_WIDTH, height: `${100 / frameScale}%`, transform: `scale(${frameScale})`, transformOrigin: "top left" } : undefined}
             className="h-full w-full border-0"
             scrolling="yes"
             sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
