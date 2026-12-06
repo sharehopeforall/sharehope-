@@ -137,6 +137,10 @@ public class UserService {
         if (userId.equals(currentUserId) && accessChanged) {
             throw new IllegalArgumentException("You cannot change your own administrator access.");
         }
+        if (Boolean.TRUE.equals(user.getProtectedOwner())
+                && (request.status() != UserStatus.ACTIVE || request.role() != AdminRole.SUPER_ADMIN)) {
+            throw new IllegalArgumentException("The ShareHope owner cannot be demoted or suspended.");
+        }
         if (user.getStatus() == UserStatus.INVITED && request.status() != UserStatus.INVITED) {
             throw new IllegalArgumentException("Pending invitations must be accepted or resent before their status can change.");
         }
@@ -179,7 +183,8 @@ public class UserService {
                 user.getActivatedAt(),
                 user.getCreatedAt(),
                 user.getUpdatedAt(),
-                user.getId().equals(currentUserId)
+                user.getId().equals(currentUserId),
+                Boolean.TRUE.equals(user.getProtectedOwner())
         );
     }
 

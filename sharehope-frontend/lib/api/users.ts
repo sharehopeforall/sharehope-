@@ -31,6 +31,7 @@ export interface AdminUserRecord {
   createdAt: string;
   updatedAt: string;
   currentUser: boolean;
+  protectedOwner: boolean;
 }
 
 export const usersApi = {

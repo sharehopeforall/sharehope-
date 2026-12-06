@@ -50,6 +50,7 @@ class UserServiceAccessTest {
             assertThat(value.role()).isEqualTo("SUPER_ADMIN");
             assertThat(value.status()).isEqualTo(UserStatus.ACTIVE);
             assertThat(value.currentUser()).isTrue();
+            assertThat(value.protectedOwner()).isFalse();
         });
     }
 
@@ -97,6 +98,27 @@ class UserServiceAccessTest {
                 UUID.randomUUID()
         )).isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("final active Super Administrator");
+    }
+
+    @Test
+    void updateAccessNeverAllowsProtectedOwnerToBeDemotedOrSuspended() {
+        User owner = user(AdminRole.SUPER_ADMIN, UserStatus.ACTIVE);
+        owner.setProtectedOwner(true);
+        when(users.findById(owner.getId())).thenReturn(Optional.of(owner));
+
+        assertThatThrownBy(() -> service.updateAccess(
+                owner.getId(),
+                new UpdateUserAccessRequest(AdminRole.SUPER_ADMIN, UserStatus.DISABLED),
+                UUID.randomUUID()
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("owner cannot be demoted or suspended");
+
+        assertThatThrownBy(() -> service.updateAccess(
+                owner.getId(),
+                new UpdateUserAccessRequest(AdminRole.CONTENT_EDITOR, UserStatus.ACTIVE),
+                UUID.randomUUID()
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("owner cannot be demoted or suspended");
     }
 
     private static User user(AdminRole role, UserStatus status) {

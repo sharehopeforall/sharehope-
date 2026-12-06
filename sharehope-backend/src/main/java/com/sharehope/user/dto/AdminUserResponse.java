@@ -15,5 +15,6 @@ public record AdminUserResponse(
         OffsetDateTime activatedAt,
         OffsetDateTime createdAt,
         OffsetDateTime updatedAt,
-        boolean currentUser
+        boolean currentUser,
+        boolean protectedOwner
 ) {}

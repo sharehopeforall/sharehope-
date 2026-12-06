@@ -63,6 +63,10 @@ public class User {
     @Builder.Default
     private Integer sessionVersion = 0;
 
+    @Column(name = "protected_owner", nullable = false)
+    @Builder.Default
+    private Boolean protectedOwner = false;
+
     @Column(name = "mfa_secret_encrypted")
     private String mfaSecretEncrypted;
 
