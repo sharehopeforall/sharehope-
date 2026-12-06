@@ -260,7 +260,7 @@ export default function Hero({
   return (
     <>
       <section className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-[#E9D9C9] text-brand-navy selection:bg-[#FFC72C] selection:text-[#121212] lg:hidden">
-        <Image src="/images/sharehope-mobile-hero.png" alt="A smiling child supported by ShareHope" fill priority unoptimized sizes="100vw" className="object-cover object-top" />
+        <Image src="/images/sharehope-mobile-hero.png" alt="A smiling child supported by ShareHope" fill priority unoptimized sizes="100vw" className="translate-y-12 scale-[1.08] object-cover object-top" />
         <div className="relative z-10 flex min-h-[390px] flex-col items-center justify-center px-5 py-14 text-center">
           <h1 className="mx-auto max-w-[350px] text-balance font-serif text-[3.35rem] font-semibold leading-[0.98] tracking-[-0.035em] text-brand-navy">{mobileHeadline}</h1>
           {editor ? (

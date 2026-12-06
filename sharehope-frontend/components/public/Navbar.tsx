@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
@@ -178,6 +178,7 @@ export default function Navbar({ managed }: { managed?: ManagedPageContent | nul
                 setLanguageOpen(!languageOpen);
                 setAboutOpen(false);
                 setGetInvolvedOpen(false);
+                setMobileOpen(false);
               }}
               aria-expanded={languageOpen}
               className="type-button flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-brand-navy shadow-sm transition hover:border-slate-300 sm:text-sm"
@@ -230,18 +231,43 @@ export default function Navbar({ managed }: { managed?: ManagedPageContent | nul
       </div>
 
       {mobileOpen && (
-        <nav className="absolute left-0 top-full w-full border-b border-slate-200 bg-white px-6 py-5 shadow-2xl lg:hidden" aria-label="Mobile navigation">
-          <div className="mx-auto flex max-w-[1288px] flex-col text-sm font-semibold text-brand-navy">
-            <Link href="/about" onClick={closeMenus} className="border-b border-slate-100 py-3">{setting("aboutLabel", t("about"))}</Link>
-            <Link href="/programs" onClick={closeMenus} className="border-b border-slate-100 py-3">{setting("programsLabel", t("programs"))}</Link>
-            <Link href="/events" onClick={closeMenus} className="border-b border-slate-100 py-3">{setting("eventsLabel", t("events"))}</Link>
-            <Link href="/ministry" onClick={closeMenus} className="border-b border-slate-100 py-3">{t("ministry")}</Link>
-            <Link href="/blog" onClick={closeMenus} className="border-b border-slate-100 py-3">{t("blog")}</Link>
-            <Link href="/get-involved" onClick={closeMenus} className="border-b border-slate-100 py-3">{setting("getInvolvedLabel", t("getInvolved"))}</Link>
-            <Link href="/contact" onClick={closeMenus} className="border-b border-slate-100 py-3">{t("contact")}</Link>
-            <Link href="/donate" onClick={closeMenus} className="mt-5 rounded-full bg-brand-orange px-6 py-3 text-center font-bold text-white">{setting("donateLabel", t("donate"))}</Link>
-          </div>
-        </nav>
+        <>
+          <button type="button" aria-label="Close navigation" onClick={closeMenus} className="fixed inset-x-0 bottom-0 top-20 bg-brand-navy/20 backdrop-blur-[2px] lg:hidden" />
+          <nav className="absolute left-0 top-full z-10 max-h-[calc(100svh-5rem)] w-full overflow-y-auto rounded-b-[28px] border-b border-[#E8DFD1] bg-[#FAF6ED] px-4 pb-6 pt-4 shadow-[0_24px_50px_rgba(15,35,55,0.22)] lg:hidden" aria-label="Mobile navigation">
+            <div className="mx-auto max-w-[640px] text-brand-navy">
+              <p className="px-1 pb-3 font-mono-spaced text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">{locale === "fr" ? "Explorer ShareHope" : "Explore ShareHope"}</p>
+
+              <div className="grid grid-cols-2 gap-2">
+                <Link href="/programs" onClick={closeMenus} className="flex min-h-14 items-center justify-between rounded-xl border border-[#E8DFD1] bg-white px-4 text-sm font-bold shadow-sm transition active:scale-[0.98]">{setting("programsLabel", t("programs"))}<ChevronRight size={17} aria-hidden="true" /></Link>
+                <Link href="/events" onClick={closeMenus} className="flex min-h-14 items-center justify-between rounded-xl border border-[#E8DFD1] bg-white px-4 text-sm font-bold shadow-sm transition active:scale-[0.98]">{setting("eventsLabel", t("events"))}<ChevronRight size={17} aria-hidden="true" /></Link>
+                <Link href="/ministry" onClick={closeMenus} className="flex min-h-14 items-center justify-between rounded-xl border border-[#E8DFD1] bg-white px-4 text-sm font-bold shadow-sm transition active:scale-[0.98]">{t("ministry")}<ChevronRight size={17} aria-hidden="true" /></Link>
+                <Link href="/blog" onClick={closeMenus} className="flex min-h-14 items-center justify-between rounded-xl border border-[#E8DFD1] bg-white px-4 text-sm font-bold shadow-sm transition active:scale-[0.98]">{t("blog")}<ChevronRight size={17} aria-hidden="true" /></Link>
+              </div>
+
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <section className="rounded-2xl border border-[#E8DFD1] bg-white p-2 shadow-sm">
+                  <Link href="/about" onClick={closeMenus} className="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-bold transition hover:bg-[#FAF6ED]">{setting("aboutLabel", t("about"))}<ChevronRight size={17} aria-hidden="true" /></Link>
+                  <div className="border-t border-slate-100 px-3 py-2 text-sm text-slate-600">
+                    <Link href="/about" onClick={closeMenus} className="block rounded-lg py-2.5 hover:text-brand-navy">{t("aboutUs")}</Link>
+                    <Link href="/about/our-story" onClick={closeMenus} className="block rounded-lg py-2.5 hover:text-brand-navy">{t("ourStory")}</Link>
+                    <Link href="/about/founder" onClick={closeMenus} className="block rounded-lg py-2.5 hover:text-brand-navy">{t("founder")}</Link>
+                  </div>
+                </section>
+
+                <section className="rounded-2xl border border-[#E8DFD1] bg-white p-2 shadow-sm">
+                  <Link href="/get-involved" onClick={closeMenus} className="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-bold transition hover:bg-[#FAF6ED]">{setting("getInvolvedLabel", t("getInvolved"))}<ChevronRight size={17} aria-hidden="true" /></Link>
+                  <div className="border-t border-slate-100 px-3 py-2 text-sm text-slate-600">
+                    <Link href="/volunteer" onClick={closeMenus} className="block rounded-lg py-2.5 hover:text-brand-navy">{t("volunteer")}</Link>
+                    <Link href="/partner" onClick={closeMenus} className="block rounded-lg py-2.5 hover:text-brand-navy">{t("partnerWithUs")}</Link>
+                    <Link href="/contact" onClick={closeMenus} className="block rounded-lg py-2.5 hover:text-brand-navy">{t("contact")}</Link>
+                  </div>
+                </section>
+              </div>
+
+              <Link href="/donate" onClick={closeMenus} className="mt-4 flex min-h-14 items-center justify-center rounded-xl bg-brand-orange px-6 text-center text-sm font-black uppercase tracking-[0.12em] text-white shadow-[0_8px_22px_rgba(240,90,36,0.28)] transition active:scale-[0.98]">{setting("donateLabel", t("donate"))}</Link>
+            </div>
+          </nav>
+        </>
       )}
     </header>
   );
