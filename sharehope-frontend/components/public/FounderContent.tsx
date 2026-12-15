@@ -88,10 +88,7 @@ export default function FounderContent({ locale, managed }: { locale: string; ma
             </div>
             <p className="max-w-xl text-lg leading-8 text-slate-600 lg:justify-self-end">Three principles keep ShareHope close to the people and communities at the center of the work.</p>
           </div>
-          <div className="mt-14 grid overflow-hidden border border-brand-navy/15 bg-white lg:grid-cols-[.9fr_1.1fr]">
-            <div className="relative aspect-[4/3] bg-slate-100 lg:aspect-auto lg:min-h-[620px]">
-              <Image src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1200&q=85" alt="Community members working together in the field" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-center" />
-            </div>
+          <div className="mt-14 overflow-hidden border border-brand-navy/15 bg-white">
             <div className="divide-y divide-brand-navy/15 px-7 py-3 sm:px-10 lg:px-12">
               {copy.principles.map((principle) => (
                 <article key={principle.number} className="grid gap-4 py-9 sm:grid-cols-[3rem_1fr]">

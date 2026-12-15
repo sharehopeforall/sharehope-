@@ -25,7 +25,6 @@ const DEFAULT_TITLE = "Creating opportunities. Building brighter futures.";
 const REMOVED_LEGACY_BODY = "ShareHope empowers underserved children and young adults through education, life skills development, and access to essential resources, helping them build more independent and hope-filled lives.";
 const DEFAULT_BODY = "";
 const DEFAULT_BUTTON = "Learn More About Us";
-const DEFAULT_IMAGE = "/images/hero-placeholders/children-school.png";
 
 function setting(section: MergedHomepageSection, key: string, fallback: string) {
   return typeof section.settings[key] === "string" ? section.settings[key] : fallback;
@@ -37,7 +36,7 @@ export function VisualMissionEditor({ section, onSave, isSaving, locale }: Props
   const [title, setTitle] = useState({ en: section.en.title ?? DEFAULT_TITLE, fr: section.fr.title ?? "" });
   const [body, setBody] = useState({ en: section.en.body === REMOVED_LEGACY_BODY ? DEFAULT_BODY : section.en.body ?? DEFAULT_BODY, fr: section.fr.body ?? "" });
   const [buttonText, setButtonText] = useState({ en: section.en.buttonText ?? DEFAULT_BUTTON, fr: section.fr.buttonText ?? "" });
-  const [imageUrl, setImageUrl] = useState(setting(section, "imageUrl", DEFAULT_IMAGE));
+  const [imageUrl, setImageUrl] = useState(setting(section, "imageUrl", ""));
   const [ctaUrl, setCtaUrl] = useState(setting(section, "ctaUrl", "/about"));
   const [accentText, setAccentText] = useState(setting(section, "accentText", "Hope Empowers Communities"));
   const [isTranslating, setIsTranslating] = useState(false);

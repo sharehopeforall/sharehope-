@@ -18,7 +18,7 @@ interface EventData {
   title: string;
   excerpt: string;
   location: string;
-  image: string;
+  image?: string;
   imageAlt: string;
   buttonText: string;
   buttonVariant: "solid" | "outline";
@@ -41,19 +41,6 @@ interface EventData {
   endAt?: string | null;
   timezone?: string;
 }
-
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2070&auto=format&fit=crop";
-
-const IMAGES = {
-  gala: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=800&auto=format&fit=crop",
-  summit:
-    "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop",
-  health:
-    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop",
-  youth:
-    "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop",
-} as const;
 
 const EVENT_SCHEDULES = {
   gala: { startAt: "2026-10-14T18:30:00-04:00", timeZone: "America/New_York" },
@@ -462,7 +449,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
-  const sourceEvents = managedEvents !== undefined ? managedEvents.map((event) => ({ ...event, id: event.slug, category: event.category === "virtual" ? "virtual" as const : "in-person" as const, day: "", month: "", dateLine: "", location: event.location ?? (locale === "fr" ? "En ligne" : "Online"), image: event.imageUrl ?? HERO_IMAGE, buttonVariant: "solid" as const, defaultTab: "rsvp" as const })) : t.events;
+  const sourceEvents = managedEvents !== undefined ? managedEvents.map((event) => ({ ...event, id: event.slug, category: event.category === "virtual" ? "virtual" as const : "in-person" as const, day: "", month: "", dateLine: "", location: event.location ?? (locale === "fr" ? "En ligne" : "Online"), image: event.imageUrl ?? undefined, buttonVariant: "solid" as const, defaultTab: "rsvp" as const })) : t.events;
   const events: EventData[] = sourceEvents.map((event) => {
     const schedule = managedEvents !== undefined ? { startAt: (event as PublicEvent).startAt, timeZone: (event as PublicEvent).timezone } : EVENT_SCHEDULES[event.id as keyof typeof EVENT_SCHEDULES];
     const start = new Date(schedule.startAt);
@@ -492,7 +479,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
         timeZoneName: "short",
         timeZone: schedule.timeZone,
       }).format(start).toUpperCase(),
-      image: "image" in event && event.image ? event.image : IMAGES[event.id as keyof typeof IMAGES],
+      image: "image" in event && event.image ? event.image : undefined,
     };
   });
 
@@ -631,18 +618,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
   return (
     <div className="bg-white text-[#1E293B]">
       {/* Hero banner */}
-      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-slate-900 px-6 py-24 text-center text-white md:py-32">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={HERO_IMAGE}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-30"
-          />
-          <div className="absolute inset-0 bg-brand-navy/75 mix-blend-multiply" />
-        </div>
+      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-brand-navy px-6 py-24 text-center text-white md:py-32">
         <div className="relative z-10 mx-auto max-w-3xl space-y-4">
           <h1 className="font-serif text-5xl font-bold tracking-tight text-white md:text-6xl lg:text-7xl">
             {t.heroTitle}
@@ -697,7 +673,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
             >
               <div className="flex flex-col gap-6 md:grid md:grid-cols-12 md:items-center md:gap-8">
                 {/* Image */}
-                <Link href={`/events/${event.id}`} onClick={(clickEvent) => { if (editor) { clickEvent.preventDefault(); editor.onEditEvent(event.id); } }} aria-label={`${editor ? "Edit" : locale === "fr" ? "Voir l’événement" : "View event"}: ${event.title}`} className="order-1 text-left md:order-2 md:col-span-3">
+                {event.image && <Link href={`/events/${event.id}`} onClick={(clickEvent) => { if (editor) { clickEvent.preventDefault(); editor.onEditEvent(event.id); } }} aria-label={`${editor ? "Edit" : locale === "fr" ? "Voir l’événement" : "View event"}: ${event.title}`} className="order-1 text-left md:order-2 md:col-span-3">
                   <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#E2E8F0] bg-slate-100">
                     {event.featured ? (
                       <span className="font-space-mono absolute left-0 top-0 z-10 bg-brand-navy px-2 py-1 text-[10px] uppercase tracking-widest text-white">
@@ -712,7 +688,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
                       className="object-cover transition-transform duration-500 hover:scale-105"
                     />
                   </div>
-                </Link>
+                </Link>}
 
                 {/* Date */}
                 <div className="order-2 flex items-baseline space-x-3 md:order-1 md:col-span-2 md:flex-col md:items-start md:space-x-0">
@@ -725,7 +701,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
                 </div>
 
                 {/* Details */}
-                <div className="order-3 space-y-3 md:order-3 md:col-span-5">
+                <div className={`order-3 space-y-3 md:order-3 ${event.image ? "md:col-span-5" : "md:col-span-8"}`}>
                   <div className="font-space-mono text-xs uppercase tracking-wider text-[#64748B]">
                     {event.dateLine}
                   </div>
@@ -817,7 +793,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
 
             {/* Drawer body */}
             <div className="flex-1 space-y-8 overflow-y-auto p-6 md:p-8">
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#E2E8F0] bg-slate-100">
+              {openEvent.image && <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#E2E8F0] bg-slate-100">
                 <Image
                   src={openEvent.image}
                   alt={openEvent.imageAlt}
@@ -825,7 +801,7 @@ export default function EventsContent({ locale, managedEvents, editor, loadFaile
                   sizes="(min-width: 640px) 576px, 100vw"
                   className="object-cover"
                 />
-              </div>
+              </div>}
 
               {/* Logistics */}
               <div className="font-space-mono grid grid-cols-2 gap-4 border-y border-[#E2E8F0] bg-slate-50/60 p-4 text-xs">

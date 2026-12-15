@@ -12,10 +12,10 @@ const copy = {
     title: "Choose how you want to make a difference.",
     body: "Explore the cards to find a meaningful way to support ShareHope.",
     actions: [
-      { label: "Make a Donation", imageLabel: "Give", title: "Make an immediate difference.", button: "Donate Now", href: "/donate", image: "/images/hero-placeholders/child-learning.png", icon: HandHeart },
-      { label: "Support a Program", imageLabel: "Programs", title: "Choose the work that matters to you.", button: "Explore Programs", href: "/programs", image: "/images/hero-placeholders/child-smiling.png", icon: BookOpenCheck },
-      { label: "Volunteer Your Skills", imageLabel: "Volunteer", title: "Put your experience to work.", button: "Explore Volunteer Roles", href: "/volunteer", image: "/images/hero-placeholders/children-school.png", icon: HeartHandshake },
-      { label: "Partner With ShareHope", imageLabel: "Partnerships", title: "Create impact together.", button: "Become a Partner", href: "/partner", image: "/images/hero-placeholders/clean-water.png", icon: Building2 },
+      { label: "Make a Donation", imageLabel: "Give", title: "Make an immediate difference.", button: "Donate Now", href: "/donate", image: undefined as string | undefined, icon: HandHeart },
+      { label: "Support a Program", imageLabel: "Programs", title: "Choose the work that matters to you.", button: "Explore Programs", href: "/programs", image: undefined as string | undefined, icon: BookOpenCheck },
+      { label: "Volunteer Your Skills", imageLabel: "Volunteer", title: "Put your experience to work.", button: "Explore Volunteer Roles", href: "/volunteer", image: undefined as string | undefined, icon: HeartHandshake },
+      { label: "Partner With ShareHope", imageLabel: "Partnerships", title: "Create impact together.", button: "Become a Partner", href: "/partner", image: undefined as string | undefined, icon: Building2 },
     ],
   },
   fr: {
@@ -23,10 +23,10 @@ const copy = {
     title: "Choisissez comment vous souhaitez faire une différence.",
     body: "Explorez les cartes pour trouver une façon significative de soutenir ShareHope.",
     actions: [
-      { label: "Faire un don", imageLabel: "Don", title: "Faites une différence immédiate.", button: "Faire un don", href: "/donate", image: "/images/hero-placeholders/child-learning.png", icon: HandHeart },
-      { label: "Soutenir un programme", imageLabel: "Programmes", title: "Choisissez la mission qui vous tient à cœur.", button: "Découvrir les programmes", href: "/programs", image: "/images/hero-placeholders/child-smiling.png", icon: BookOpenCheck },
-      { label: "Offrir vos compétences", imageLabel: "Bénévolat", title: "Mettez votre expérience au service des autres.", button: "Voir les missions", href: "/volunteer", image: "/images/hero-placeholders/children-school.png", icon: HeartHandshake },
-      { label: "Devenir partenaire", imageLabel: "Partenariats", title: "Créons un impact ensemble.", button: "Nous rejoindre", href: "/partner", image: "/images/hero-placeholders/clean-water.png", icon: Building2 },
+      { label: "Faire un don", imageLabel: "Don", title: "Faites une différence immédiate.", button: "Faire un don", href: "/donate", image: undefined as string | undefined, icon: HandHeart },
+      { label: "Soutenir un programme", imageLabel: "Programmes", title: "Choisissez la mission qui vous tient à cœur.", button: "Découvrir les programmes", href: "/programs", image: undefined as string | undefined, icon: BookOpenCheck },
+      { label: "Offrir vos compétences", imageLabel: "Bénévolat", title: "Mettez votre expérience au service des autres.", button: "Voir les missions", href: "/volunteer", image: undefined as string | undefined, icon: HeartHandshake },
+      { label: "Devenir partenaire", imageLabel: "Partenariats", title: "Créons un impact ensemble.", button: "Nous rejoindre", href: "/partner", image: undefined as string | undefined, icon: Building2 },
     ],
   },
 } as const;
@@ -59,7 +59,7 @@ export default function ProgramsPreviewSection({ locale, content: managedContent
       label: managedContent?.actionLabels?.[index] && !["Give Monthly", "Sponsor a Program", "Start a Fundraiser", "Volunteer With Us", "Become a Monthly Partner", "Don mensuel", "Parrainer un programme", "Lancer une collecte", "Devenir bénévole", "Devenir partenaire mensuel"].includes(managedContent.actionLabels[index])
         ? managedContent.actionLabels[index]
         : action.label,
-      image: managedContent?.actionImages?.[index] || action.image,
+      image: managedContent?.actionImages?.[index] || undefined,
     })),
   };
 
@@ -98,9 +98,9 @@ export default function ProgramsPreviewSection({ locale, content: managedContent
                 className="group relative rounded-sm border border-neutral-200 bg-white p-3.5 pb-5 shadow-xl outline-none transition duration-300 hover:-translate-y-2 hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-[#FFC72C] focus-visible:ring-offset-4"
               >
                 <div className={`absolute -top-3 z-20 h-5 w-16 border-x border-dashed border-[#B4AA96]/40 bg-[#F5F0E4]/85 shadow-sm ${index % 2 ? "right-8 rotate-6" : "left-8 -rotate-6"}`} aria-hidden="true" />
-                <div className="relative mb-4 aspect-[3/4] overflow-hidden rounded-sm bg-neutral-900">
-                <Image src={action.image} alt="" fill sizes="(min-width: 1024px) 25vw, 100vw" className="object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/80 via-transparent to-transparent" aria-hidden="true" />
+                <div className={`relative mb-4 aspect-[3/4] overflow-hidden rounded-sm ${action.image ? "bg-neutral-900" : "bg-[#F4F0E8]"}`}>
+                {action.image && <Image src={action.image} alt="" fill sizes="(min-width: 1024px) 25vw, 100vw" className="object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100" />}
+                {action.image && <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/80 via-transparent to-transparent" aria-hidden="true" />}
                 {editor && (
                   <button
                     type="button"
@@ -111,10 +111,10 @@ export default function ProgramsPreviewSection({ locale, content: managedContent
                     className="absolute right-3 top-3 z-30 inline-flex items-center gap-2 rounded-lg bg-white/95 px-3 py-2 text-xs font-bold text-[#073B74] shadow-md transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange"
                   >
                     <ImagePlus size={16} aria-hidden="true" />
-                    Change photo
+                    {action.image ? "Change photo" : "Add photo"}
                   </button>
                 )}
-                <div className="absolute inset-x-3 bottom-3 z-30 text-white">
+                <div className={`absolute inset-x-3 bottom-3 z-30 ${action.image ? "text-white" : "text-brand-navy"}`}>
                   <div className="flex items-center text-[12px] font-bold uppercase tracking-[0.14em] sm:text-[13px]">
                     <span className="mr-3 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#FFC72C] text-[#121212]"><Icon size={17} strokeWidth={2} aria-hidden="true" /></span>
                     {editor ? (
@@ -124,7 +124,7 @@ export default function ProgramsPreviewSection({ locale, content: managedContent
                         onClick={(event) => event.stopPropagation()}
                         onKeyDown={(event) => event.stopPropagation()}
                         onChange={(event) => editor.onActionLabelChange(index, event.target.value)}
-                        className="min-w-0 flex-1 rounded-sm border border-dashed border-white/70 bg-white/10 px-2 py-1 font-inherit uppercase tracking-[0.14em] text-white outline-none focus:border-white focus:bg-black/25 focus:ring-2 focus:ring-white"
+                        className={`min-w-0 flex-1 rounded-sm border border-dashed px-2 py-1 font-inherit uppercase tracking-[0.14em] outline-none ${action.image ? "border-white/70 bg-white/10 text-white focus:border-white focus:bg-black/25 focus:ring-2 focus:ring-white" : "border-brand-navy/30 bg-white/50 text-brand-navy"}`}
                       />
                     ) : action.label}
                   </div>

@@ -10,7 +10,7 @@ export interface WhyShareHopeItem {
   description: string;
   buttonText: string;
   buttonUrl: string;
-  imageUrl: string;
+  imageUrl?: string;
 }
 
 export interface WhyShareHopeContent {
@@ -25,9 +25,9 @@ export interface WhyShareHopeContent {
 }
 
 const DEFAULT_ITEMS: WhyShareHopeItem[] = [
-  { label: "Education", description: "We expand access to learning, school supplies, and educational support so every child has the chance to thrive.", buttonText: "Explore Education", buttonUrl: "/education", imageUrl: "/images/hero-placeholders/child-learning.png" },
-  { label: "Health", description: "We connect children and families with essential healthcare and resources that support healthier lives.", buttonText: "Explore Health", buttonUrl: "/health", imageUrl: "/images/hero-placeholders/child-smiling.png" },
-  { label: "Community", description: "We work alongside local communities to create lasting opportunities and stronger support systems.", buttonText: "Explore Community", buttonUrl: "/community", imageUrl: "/images/hero-placeholders/clean-water.png" },
+  { label: "Education", description: "We expand access to learning, school supplies, and educational support so every child has the chance to thrive.", buttonText: "Explore Education", buttonUrl: "/education" },
+  { label: "Health", description: "We connect children and families with essential healthcare and resources that support healthier lives.", buttonText: "Explore Health", buttonUrl: "/health" },
+  { label: "Community", description: "We work alongside local communities to create lasting opportunities and stronger support systems.", buttonText: "Explore Community", buttonUrl: "/community" },
 ];
 
 function iconFor(label: string): LucideIcon | null {
@@ -50,7 +50,7 @@ export default function WhyShareHopeSection({ content = {} }: { content?: WhySha
     description: content.body ?? DEFAULT_ITEMS[0].description,
     buttonText: content.buttonText ?? "Learn About Our Impact",
     buttonUrl: content.buttonUrl ?? "/impact",
-    imageUrl: content.imageUrl ?? DEFAULT_ITEMS[0].imageUrl,
+    imageUrl: content.imageUrl ?? undefined,
   }));
   const savedItems = content.items?.filter((item) => !/life skills|compétences de vie/i.test(item.label));
   const items = savedItems?.length ? savedItems : legacyItems?.length ? legacyItems : DEFAULT_ITEMS;
@@ -86,7 +86,7 @@ export default function WhyShareHopeSection({ content = {} }: { content?: WhySha
             </div>
           </div>
           <div className="relative">
-            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] bg-neutral-900 md:aspect-[16/10] md:rounded-sm lg:aspect-[16/9]">
+            {active.imageUrl && <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] bg-neutral-900 md:aspect-[16/10] md:rounded-sm lg:aspect-[16/9]">
               <Image
                 key={`${activeIndex}-${active.imageUrl}`}
                 data-visual-key={`why-sharehope-image-${activeIndex}`}
@@ -98,8 +98,8 @@ export default function WhyShareHopeSection({ content = {} }: { content?: WhySha
                 className="object-cover transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 hidden bg-gradient-to-t from-black/60 via-transparent to-transparent md:block" aria-hidden="true" />
-            </div>
-            <div className="relative z-10 mx-4 -mt-28 rounded-[1.75rem] bg-white px-6 pb-8 pt-7 text-center shadow-xl sm:mx-8 md:absolute md:bottom-8 md:right-8 md:mx-0 md:mt-0 md:max-w-sm md:rounded-sm md:border md:border-[#E5E0D8] md:bg-white/95 md:p-6 md:text-left md:backdrop-blur-md">
+            </div>}
+            <div className={`relative z-10 rounded-[1.75rem] bg-white px-6 pb-8 pt-7 text-center shadow-xl md:max-w-sm md:rounded-sm md:border md:border-[#E5E0D8] md:bg-white/95 md:p-6 md:text-left ${active.imageUrl ? "mx-4 -mt-28 sm:mx-8 md:absolute md:bottom-8 md:right-8 md:mx-0 md:mt-0 md:backdrop-blur-md" : "mx-auto"}`}>
               <span className="hidden rounded bg-[#EFECE6] px-2.5 py-1 font-mono-spaced text-[10px] font-bold uppercase tracking-widest text-[#121212] md:inline-block">{active.label} pillar</span>
               <p className="text-balance font-serif text-[1.4rem] leading-snug text-brand-navy sm:text-2xl md:mt-3 md:font-sans md:text-sm md:font-medium md:leading-relaxed md:text-neutral-700">{active.description}</p>
               <Link href={active.buttonUrl} className="mt-6 inline-flex items-center gap-2 border-b-4 border-[#FFC72C] pb-2 text-sm font-bold uppercase tracking-[0.18em] text-brand-navy transition hover:text-[#13306B] md:mt-3 md:gap-1.5 md:border-0 md:pb-0 md:text-xs md:tracking-wider md:text-[#121212] md:hover:text-neutral-600">

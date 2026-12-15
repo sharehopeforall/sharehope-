@@ -92,16 +92,6 @@ export default function AboutContent({ locale, managed }: { locale: string; mana
           </h1>
           <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">{t.heroLead}</p>
         </div>
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-xl">
-          <Image
-            src="https://images.unsplash.com/photo-1524069290683-0457abfe42c3?auto=format&fit=crop&w=1200&q=80"
-            alt="Community members gathered together"
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
       </section>
 
       {/* Mission statement */}
@@ -128,16 +118,16 @@ export default function AboutContent({ locale, managed }: { locale: string; mana
                 key={member.name}
                 className="group overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl"
               >
-                <div className="relative aspect-square overflow-hidden bg-gradient-to-b from-[#E9E3D9] to-[#D9D1C4]">
+                {member.photo && <div className="relative aspect-square overflow-hidden bg-gradient-to-b from-[#E9E3D9] to-[#D9D1C4]">
                   <Image
-                    src={member.photo || "/images/team-photo-placeholder.svg"}
-                    alt={member.photo ? member.name : `${member.name} photo placeholder`}
+                    src={member.photo}
+                    alt={member.name}
                     fill
                     sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     data-visual-key={`team-photo-${index + 1}`}
                   />
-                </div>
+                </div>}
                 <div className="p-5 text-[#13306B]">
                   <h3 className="font-serif text-xl font-semibold">{member.name}</h3>
                   <p className="font-mono-spaced mt-1 text-[10px] font-bold uppercase text-[#13306B]/80">{member.role}</p>

@@ -60,26 +60,26 @@ export default function MissionSection({ content = {}, editor }: { content?: Mis
           )}
         </div>
 
-        <div className="relative flex justify-center lg:col-span-6">
+        {(content.imageUrl || editor?.onReplaceImage) && <div className="relative flex justify-center lg:col-span-6">
           <div className="relative w-full max-w-md rotate-2 rounded-sm border border-neutral-200 bg-white p-4 pb-12 shadow-2xl transition-transform duration-300 hover:rotate-0">
             <div className="absolute -top-4 left-1/3 z-20 h-6 w-24 -rotate-3 border-x border-dashed border-[#B4AA96]/40 bg-[#F5F0E4]/85 shadow-sm" aria-hidden="true" />
-            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-neutral-100">
-            <Image
-              src={content.imageUrl ?? "/images/hero-placeholders/children-school.png"}
+            <div className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-sm bg-neutral-100">
+            {content.imageUrl && <Image
+              src={content.imageUrl}
               alt="Children supported by ShareHope"
               fill
               sizes="(min-width: 1024px) 448px, 100vw"
               unoptimized={(content.imageUrl ?? "").startsWith("/uploads/")}
               className="object-cover"
-            />
-            {editor?.onReplaceImage && <button type="button" onClick={editor.onReplaceImage} disabled={editor.isUploading} className="absolute inset-0 flex items-center justify-center bg-black/0 font-semibold text-white opacity-0 transition hover:bg-black/45 hover:opacity-100 focus:bg-black/45 focus:opacity-100">{editor.isUploading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <ImagePlus className="mr-2 h-5 w-5" />}{editor.replacePhotoLabel ?? "Replace photo"}</button>}
+            />}
+            {editor?.onReplaceImage && <button type="button" onClick={editor.onReplaceImage} disabled={editor.isUploading} className={`absolute inset-0 flex items-center justify-center font-semibold transition ${content.imageUrl ? "bg-black/0 text-white opacity-0 hover:bg-black/45 hover:opacity-100 focus:bg-black/45 focus:opacity-100" : "bg-neutral-100 text-brand-navy"}`}>{editor.isUploading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <ImagePlus className="mr-2 h-5 w-5" />}{content.imageUrl ? editor.replacePhotoLabel ?? "Replace photo" : "Add photo"}</button>}
             </div>
             <div className="absolute -bottom-3 -left-4 -rotate-6 rounded border border-[#E5E0D8] bg-white px-4 py-2 font-handwriting text-2xl font-bold text-[#121212] shadow-lg sm:-left-6 sm:text-3xl">
               {accentLines.join(" ")} ♡
             </div>
             <div className="pt-4 text-center font-mono-spaced text-[10px] font-bold uppercase tracking-widest text-neutral-500">Field update • Direct support</div>
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );

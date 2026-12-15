@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 
 const copy = {
@@ -96,12 +95,6 @@ export default function NewsletterSection({ locale, content: managedContent, edi
               {editor ? <input aria-label="Eyebrow" value={section.eyebrow} onChange={(event) => editor.onChange("eyebrow", event.target.value)} className="w-full border-0 bg-transparent font-mono-spaced text-[11px] font-bold uppercase tracking-[0.2em] text-[#121212] outline-none focus:ring-2 focus:ring-[#FFC72C]/30" /> : <p className="font-mono-spaced text-[11px] font-bold uppercase tracking-[0.2em] text-[#121212]">{section.eyebrow}</p>}
               {editor ? <textarea aria-label="Heading" rows={2} value={section.title} onChange={(event) => editor.onChange("title", event.target.value)} className="w-full resize-none whitespace-pre-line border-0 bg-transparent font-serif text-3xl font-bold leading-tight text-[#121212] outline-none focus:ring-2 focus:ring-[#FFC72C]/30 sm:text-4xl" /> : <h2 className="whitespace-pre-line font-serif text-3xl font-bold leading-tight text-[#121212] sm:text-4xl">{section.title}</h2>}
               {editor ? <textarea aria-label="Description" rows={3} value={section.body} onChange={(event) => editor.onChange("body", event.target.value)} className="w-full resize-none border-0 bg-transparent text-sm font-medium leading-relaxed text-neutral-600 outline-none focus:ring-2 focus:ring-[#FFC72C]/30" /> : <p className="text-sm font-medium leading-relaxed text-neutral-600">{section.body}</p>}
-            </div>
-            <div className="inline-block max-w-[260px] -rotate-2 rounded-sm border border-[#E5E0D8] bg-[#FAF7F2] p-3 pb-6 shadow-sm">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-neutral-100">
-                <Image src="/images/hero-placeholders/children-school.png" alt="ShareHope field updates" fill sizes="260px" className="object-cover" />
-              </div>
-              <p className="pt-2 text-center font-handwriting text-sm font-bold text-[#121212]">Direct field notes &amp; story updates ♥</p>
             </div>
           </div>
 

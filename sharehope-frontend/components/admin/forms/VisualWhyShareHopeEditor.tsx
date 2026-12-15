@@ -36,14 +36,14 @@ function initialEyebrow(value: string | null | undefined, fallback: string) {
 
 const DEFAULT_ITEMS: LocalizedItems = {
   en: [
-    { label: "Education", description: "We expand access to learning, school supplies, and educational support so every child has the chance to thrive.", buttonText: "Explore Education", buttonUrl: "/programs", imageUrl: "/images/hero-placeholders/child-learning.png" },
-    { label: "Health", description: "We connect children and families with essential healthcare and resources that support healthier lives.", buttonText: "Explore Health", buttonUrl: "/programs", imageUrl: "/images/hero-placeholders/child-smiling.png" },
-    { label: "Community", description: "We work alongside local communities to create lasting opportunities and stronger support systems.", buttonText: "Explore Community", buttonUrl: "/impact", imageUrl: "/images/hero-placeholders/clean-water.png" },
+    { label: "Education", description: "We expand access to learning, school supplies, and educational support so every child has the chance to thrive.", buttonText: "Explore Education", buttonUrl: "/programs" },
+    { label: "Health", description: "We connect children and families with essential healthcare and resources that support healthier lives.", buttonText: "Explore Health", buttonUrl: "/programs" },
+    { label: "Community", description: "We work alongside local communities to create lasting opportunities and stronger support systems.", buttonText: "Explore Community", buttonUrl: "/impact" },
   ],
   fr: [
-    { label: "Éducation", description: "Nous élargissons l’accès à l’apprentissage, aux fournitures scolaires et au soutien éducatif afin que chaque enfant puisse s’épanouir.", buttonText: "Découvrir l’éducation", buttonUrl: "/programs", imageUrl: "/images/hero-placeholders/child-learning.png" },
-    { label: "Santé", description: "Nous mettons les enfants et les familles en relation avec les soins et les ressources essentiels à une vie plus saine.", buttonText: "Découvrir la santé", buttonUrl: "/programs", imageUrl: "/images/hero-placeholders/child-smiling.png" },
-    { label: "Communauté", description: "Nous travaillons avec les communautés locales pour créer des possibilités durables et des réseaux de soutien plus solides.", buttonText: "Découvrir la communauté", buttonUrl: "/impact", imageUrl: "/images/hero-placeholders/clean-water.png" },
+    { label: "Éducation", description: "Nous élargissons l’accès à l’apprentissage, aux fournitures scolaires et au soutien éducatif afin que chaque enfant puisse s’épanouir.", buttonText: "Découvrir l’éducation", buttonUrl: "/programs" },
+    { label: "Santé", description: "Nous mettons les enfants et les familles en relation avec les soins et les ressources essentiels à une vie plus saine.", buttonText: "Découvrir la santé", buttonUrl: "/programs" },
+    { label: "Communauté", description: "Nous travaillons avec les communautés locales pour créer des possibilités durables et des réseaux de soutien plus solides.", buttonText: "Découvrir la communauté", buttonUrl: "/impact" },
   ],
 };
 
@@ -82,7 +82,7 @@ export function VisualWhyShareHopeEditor({ section, onSave, isSaving, locale }: 
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    const previous = active.imageUrl;
+    const previous = active.imageUrl ?? "";
     const preview = URL.createObjectURL(file);
     updateItem("imageUrl", preview);
     setError(null);
@@ -159,10 +159,10 @@ export function VisualWhyShareHopeEditor({ section, onSave, isSaving, locale }: 
           <textarea aria-label={t("heading")} rows={2} value={title[locale]} onChange={(event) => { if (locale === "en") setTranslationStale(true); setTitle((current) => ({ ...current, [locale]: event.target.value })); }} className="mx-auto mt-5 block w-full max-w-[700px] resize-none border-0 bg-transparent text-center font-serif text-[36px] leading-[1.02] tracking-[-0.025em] text-[#132A52] outline-none focus:ring-2 focus:ring-[#13306B]/40 md:text-[48px] lg:text-[56px]" />
         </div>
 
-        <div className="relative min-h-[500px] overflow-hidden rounded-[20px] md:min-h-[540px]">
+        <div className="relative min-h-[500px] overflow-hidden rounded-[20px] bg-[#F4F0E8] md:min-h-[540px]">
           <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={replaceImage} />
-          <Image key={active.imageUrl} src={active.imageUrl} alt={active.label} fill sizes="(min-width: 1200px) 1120px, 100vw" className="object-cover" />
-          <button type="button" onClick={() => fileInput.current?.click()} className="absolute inset-0 z-10 flex items-center justify-center bg-black/0 font-semibold text-white opacity-0 transition hover:bg-black/35 hover:opacity-100 focus:bg-black/35 focus:opacity-100">{upload.isPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <ImagePlus className="mr-2 h-5 w-5" />}{t("replacePhoto")}</button>
+          {active.imageUrl && <Image key={active.imageUrl} src={active.imageUrl} alt={active.label} fill sizes="(min-width: 1200px) 1120px, 100vw" className="object-cover" />}
+          <button type="button" onClick={() => fileInput.current?.click()} className={`absolute inset-0 z-10 flex items-center justify-center font-semibold transition ${active.imageUrl ? "bg-black/0 text-white opacity-0 hover:bg-black/35 hover:opacity-100 focus:bg-black/35 focus:opacity-100" : "text-brand-navy"}`}>{upload.isPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <ImagePlus className="mr-2 h-5 w-5" />}{active.imageUrl ? t("replacePhoto") : "Add photo"}</button>
           <div className="absolute left-1/2 top-7 z-20 flex w-full -translate-x-1/2 flex-wrap justify-center gap-3 px-4">
             {items[locale].map((item, index) => (
               <button key={index} type="button" onClick={() => setActiveIndex(index)} className={`rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] shadow-sm ${activeIndex === index ? "bg-[#EFF6FF] text-[#0B2746] ring-2 ring-white/70" : "bg-white text-[#1C2744]"}`}>{item.label}</button>

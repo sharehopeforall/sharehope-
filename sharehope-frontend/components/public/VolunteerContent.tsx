@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import { CalendarCheck, Globe2, HandHeart, Users } from "lucide-react";
 import type { ManagedPageContent } from "@/lib/server/site-page";
 
@@ -150,16 +149,6 @@ export default function VolunteerContent({ locale, managed }: { locale: string; 
           >
             {t.cta} →
           </button>
-        </div>
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-xl">
-          <Image
-            src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=80"
-            alt="Volunteers working together"
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
         </div>
       </section>
 

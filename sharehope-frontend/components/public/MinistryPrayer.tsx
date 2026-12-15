@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Check, Flame, HandHeart, HeartPulse } from "lucide-react";
 
 const GROUP_ICONS = [Flame, HandHeart, HeartPulse] as const;
@@ -9,8 +8,6 @@ const GROUP_ICONS = [Flame, HandHeart, HeartPulse] as const;
 interface PrayerGroup {
   title: string;
   intro: string;
-  image: string;
-  imageAlt: string;
   keyVerse: string;
   keyVerseRef: string;
   prayers: readonly { title: string; body: string; verse: string }[];
@@ -65,17 +62,8 @@ export default function MinistryPrayer({ eyebrow, title, lead, commitLabel, comm
         {/* Panel */}
         <div role="tabpanel" className="mt-12 grid overflow-hidden rounded-2xl bg-white text-[#121212] shadow-2xl lg:grid-cols-[2fr_3fr]">
           {/* Image + key verse */}
-          <div className="relative min-h-[320px]">
-            <Image
-              key={group.image}
-              src={group.image}
-              alt={group.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-            <figure className="absolute inset-x-0 bottom-0 p-7 text-white">
+          <div className="relative flex min-h-[320px] items-end bg-brand-navy">
+            <figure className="p-7 text-white">
               <blockquote className="font-serif text-xl leading-relaxed sm:text-2xl">{group.keyVerse}</blockquote>
               <figcaption className="font-mono-spaced mt-3 text-[10px] font-bold uppercase text-[#FFC72C]">
                 {group.keyVerseRef}

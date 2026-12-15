@@ -3,9 +3,9 @@ import { ArrowRight, BookOpen, GraduationCap, School, Sparkles } from "lucide-re
 import { Link } from "@/i18n/navigation";
 
 export const educationImages = {
-  hero: "/images/education-hero-presentation.png",
-  story: "https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=1200&q=85",
-  future: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1600&q=85",
+  hero: "",
+  story: "",
+  future: "",
 };
 
 const QUESTION_ICONS = [School, BookOpen, GraduationCap];
@@ -43,9 +43,9 @@ export const educationDefaults = {
     storiesEyebrow: "How we help",
     storiesTitle: "Support that meets students where they are.",
     stories: [
-      { tag: "Access", title: "School supplies that remove the first barrier", body: "Backpacks, books, uniforms, and learning tools help students arrive ready and proud.", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85" },
-      { tag: "Belonging", title: "Safe spaces built for learning", body: "Welcoming classrooms and community learning centers give curiosity room to grow.", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=900&q=85" },
-      { tag: "Potential", title: "Mentorship that keeps hope moving", body: "Caring adults help young people set goals, build life skills, and stay connected to their future.", image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85" },
+      { tag: "Access", title: "School supplies that remove the first barrier", body: "Backpacks, books, uniforms, and learning tools help students arrive ready and proud." },
+      { tag: "Belonging", title: "Safe spaces built for learning", body: "Welcoming classrooms and community learning centers give curiosity room to grow." },
+      { tag: "Potential", title: "Mentorship that keeps hope moving", body: "Caring adults help young people set goals, build life skills, and stay connected to their future." },
     ],
     finalTitle: "Help a child turn possibility into a plan.",
     finalBody: "Your gift can provide the practical support a student needs to learn, grow, and dream bigger.",
@@ -83,9 +83,9 @@ export const educationDefaults = {
     storiesEyebrow: "Notre action",
     storiesTitle: "Un soutien adapté à la réalité des élèves.",
     stories: [
-      { tag: "Accès", title: "Du matériel scolaire pour lever le premier obstacle", body: "Sacs, livres, uniformes et outils permettent aux élèves d’arriver prêts et fiers.", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85" },
-      { tag: "Appartenance", title: "Des espaces sûrs conçus pour apprendre", body: "Des classes accueillantes donnent à la curiosité la place de grandir.", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=900&q=85" },
-      { tag: "Potentiel", title: "Un mentorat qui entretient l’espoir", body: "Des adultes bienveillants aident les jeunes à se fixer des objectifs et à rester liés à leur avenir.", image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85" },
+      { tag: "Accès", title: "Du matériel scolaire pour lever le premier obstacle", body: "Sacs, livres, uniformes et outils permettent aux élèves d’arriver prêts et fiers." },
+      { tag: "Appartenance", title: "Des espaces sûrs conçus pour apprendre", body: "Des classes accueillantes donnent à la curiosité la place de grandir." },
+      { tag: "Potentiel", title: "Un mentorat qui entretient l’espoir", body: "Des adultes bienveillants aident les jeunes à se fixer des objectifs et à rester liés à leur avenir." },
     ],
     finalTitle: "Aidez un enfant à transformer une possibilité en projet.",
     finalBody: "Votre don peut offrir le soutien concret dont un élève a besoin pour apprendre, grandir et rêver plus grand.",
@@ -116,7 +116,7 @@ export interface EducationCopy {
   futureBody: string;
   storiesEyebrow: string;
   storiesTitle: string;
-  stories: { tag: string; title: string; body: string; image: string }[];
+  stories: { tag: string; title: string; body: string; image?: string }[];
   finalTitle: string;
   finalBody: string;
   finalCta: string;
@@ -211,7 +211,8 @@ export default function EducationContent({ locale, content, photos, editor }: Pr
     <div className="overflow-hidden bg-[#FAF6ED] text-brand-navy">
       {/* Hero */}
       <section className="relative w-full">
-        <div className="relative">
+        {(heroSrc || editor) && <div className="relative min-h-[360px] bg-[#EDE7DC]">
+          {heroSrc &&
           <Image
             src={heroSrc}
             alt="A student receiving books and school supplies from community leaders"
@@ -221,11 +222,11 @@ export default function EducationContent({ locale, content, photos, editor }: Pr
             sizes="100vw"
             className="block h-auto w-full"
             unoptimized={heroSrc.startsWith("blob:")}
-          />
-          <div className="absolute inset-0 bg-gradient-to-l from-[#071B2C]/85 via-[#071B2C]/50 to-[#071B2C]/25" />
+          />}
+          {heroSrc && <div className="absolute inset-0 bg-gradient-to-l from-[#071B2C]/85 via-[#071B2C]/50 to-[#071B2C]/25" />}
           {replaceBtn("hero")}
-        </div>
-        <div className="px-6 pb-10 lg:absolute lg:inset-0 lg:flex lg:items-center lg:pl-10 lg:pr-24 lg:pb-0">
+        </div>}
+        <div className={`px-6 pb-10 ${heroSrc ? "lg:absolute lg:inset-0 lg:flex lg:items-center lg:pl-10 lg:pr-24 lg:pb-0" : "pt-10 lg:px-24 lg:py-20"}`}>
           <div className="-mt-24 w-full max-w-lg rounded-lg bg-[#FAF7F2] p-7 text-center shadow-xl sm:p-10 lg:mt-0">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-navy/70">{ed("cardEyebrow", t.cardEyebrow)}</p>
             <h2 className="mt-5 font-serif text-3xl font-semibold leading-[1.15] text-brand-navy sm:text-4xl lg:text-[2.6rem]">{ed("cardTitle", t.cardTitle, true)}</h2>
@@ -247,11 +248,11 @@ export default function EducationContent({ locale, content, photos, editor }: Pr
 
       {/* Story */}
       <section className="bg-[#EDE7DC] px-6 py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="relative min-h-[520px] overflow-hidden rounded-sm shadow-2xl lg:min-h-[680px]">
-            <Image src={storySrc} alt="Students learning in a classroom" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" unoptimized={storySrc.startsWith("blob:")} />
+        <div className={`mx-auto grid max-w-7xl items-center gap-12 ${storySrc || editor ? "lg:grid-cols-2 lg:gap-20" : ""}`}>
+          {(storySrc || editor) && <div className="relative min-h-[520px] overflow-hidden rounded-sm bg-[#F4F0E8] shadow-2xl lg:min-h-[680px]">
+            {storySrc && <Image src={storySrc} alt="Students learning in a classroom" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" unoptimized={storySrc.startsWith("blob:")} />}
             {replaceBtn("story")}
-          </div>
+          </div>}
           <div>
             <p className="type-eyebrow text-brand-green">{ed("storyEyebrow", t.storyEyebrow)}</p>
             <h2 className="type-section-title mt-5 text-balance">{ed("storyTitle", t.storyTitle, true)}</h2>
@@ -301,8 +302,8 @@ export default function EducationContent({ locale, content, photos, editor }: Pr
       </section>
 
       {/* Full-bleed future */}
-      <section className="relative isolate min-h-[620px] px-6 py-24 text-white">
-        <Image src={futureSrc} alt="Young people looking toward their future" fill sizes="100vw" className="-z-20 object-cover" unoptimized={futureSrc.startsWith("blob:")} />
+      <section className="relative isolate min-h-[620px] bg-brand-green px-6 py-24 text-white">
+        {futureSrc && <Image src={futureSrc} alt="Young people looking toward their future" fill sizes="100vw" className="-z-20 object-cover" unoptimized={futureSrc.startsWith("blob:")} />}
         <div className="absolute inset-0 -z-10 bg-brand-green/85" />
         {replaceBtn("future")}
         <div className="mx-auto flex min-h-[430px] max-w-7xl items-center">
@@ -322,10 +323,10 @@ export default function EducationContent({ locale, content, photos, editor }: Pr
           <div className="mt-14 grid gap-8 lg:grid-cols-3">
             {t.stories.map((story, index) => (
               <article key={index} className="group">
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                  <Image src={story.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" unoptimized={story.image.startsWith("blob:")} />
+                {(story.image || editor) && <div className="relative aspect-[4/3] overflow-hidden bg-[#F4F0E8]">
+                  {story.image && <Image src={story.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" unoptimized={story.image.startsWith("blob:")} />}
                   {replaceBtn(index)}
-                </div>
+                </div>}
                 <p className="type-eyebrow mt-7 text-brand-orange">{ed(`stories.${index}.tag`, story.tag)}</p>
                 <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight">{ed(`stories.${index}.title`, story.title, true)}</h3>
                 <p className="mt-4 leading-7 text-brand-body">{ed(`stories.${index}.body`, story.body, true)}</p>

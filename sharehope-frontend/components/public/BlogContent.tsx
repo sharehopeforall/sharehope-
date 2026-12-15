@@ -44,18 +44,18 @@ export default function BlogContent({ locale, posts: managedPosts, settings, edi
           <Link
             href={`/blog/${mosaic[0].slug}`}
             onClick={(event) => edit(event, mosaic[0].slug)}
-            className="group relative min-h-[320px] overflow-hidden rounded-2xl lg:min-h-[460px]"
+            className="group relative min-h-[320px] overflow-hidden rounded-2xl bg-brand-navy lg:min-h-[460px]"
           >
             {editor && <span className="absolute right-4 top-4 z-10 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand-navy shadow">Edit story</span>}
-            <Image
+            {mosaic[0].image && <Image
               src={mosaic[0].image}
               alt={mosaic[0].imageAlt}
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+            />}
+            {mosaic[0].image && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />}
             <div className="absolute inset-x-0 bottom-0 p-7">
               <div className="flex items-center gap-3">
                 <span className="font-mono-spaced rounded-full bg-[#FFC72C] px-3 py-1 text-[10px] font-bold uppercase text-[#121212]">
@@ -81,17 +81,17 @@ export default function BlogContent({ locale, posts: managedPosts, settings, edi
                 key={post.slug}
                 href={`/blog/${post.slug}`}
                 onClick={(event) => edit(event, post.slug)}
-                className="group relative min-h-[150px] overflow-hidden rounded-2xl sm:min-h-[180px]"
+                className="group relative min-h-[150px] overflow-hidden rounded-2xl bg-brand-navy sm:min-h-[180px]"
               >
                 {editor && <span className="absolute right-3 top-3 z-10 rounded-full bg-white px-3 py-1 text-[10px] font-bold text-brand-navy shadow">Edit</span>}
-                <Image
+                {post.image && <Image
                   src={post.image}
                   alt={post.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+                />}
+                {post.image && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />}
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <span className="font-mono-spaced text-[10px] font-bold uppercase text-[#FFC72C]">
                     {categoryLabel(post.category)}
@@ -140,7 +140,7 @@ export default function BlogContent({ locale, posts: managedPosts, settings, edi
                 onClick={(event) => edit(event, post.slug)}
                 className="group flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:gap-8"
               >
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg sm:w-44">
+                {post.image && <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg sm:w-44">
                   <Image
                     src={post.image}
                     alt={post.imageAlt}
@@ -148,7 +148,7 @@ export default function BlogContent({ locale, posts: managedPosts, settings, edi
                     sizes="(min-width: 640px) 176px, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
+                </div>}
                 <div className="min-w-0 flex-1">
                   <p className="font-mono-spaced text-[11px] font-bold uppercase text-slate-400">
                     {post.date}

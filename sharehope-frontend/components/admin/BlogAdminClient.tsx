@@ -53,7 +53,7 @@ function previewCategory(category: string): Exclude<CategoryId, "all"> {
 
 function previewPost(post: AdminBlogPost): Post {
   const words = post.en.body.trim().split(/\s+/).filter(Boolean).length;
-  return { slug: post.slug, category: previewCategory(post.category), title: post.en.title, excerpt: post.en.excerpt, date: new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(post.publishedAt ?? post.updatedAt)), readTime: post.format === "VIDEO" && post.durationSeconds ? formatDuration(post.durationSeconds) ?? "Video" : `${Math.max(1, Math.ceil(words / 220))} min read`, image: post.coverImageUrl || "/images/hero-placeholders/children-school.png", imageAlt: post.en.imageAlt, format: post.format, videoUrl: post.videoUrl, durationSeconds: post.durationSeconds, authorName: post.en.authorName, body: post.en.body.split(/\n\s*\n/).filter(Boolean) };
+  return { slug: post.slug, category: previewCategory(post.category), title: post.en.title, excerpt: post.en.excerpt, date: new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(post.publishedAt ?? post.updatedAt)), readTime: post.format === "VIDEO" && post.durationSeconds ? formatDuration(post.durationSeconds) ?? "Video" : `${Math.max(1, Math.ceil(words / 220))} min read`, image: post.coverImageUrl || undefined, imageAlt: post.en.imageAlt, format: post.format, videoUrl: post.videoUrl, durationSeconds: post.durationSeconds, authorName: post.en.authorName, body: post.en.body.split(/\n\s*\n/).filter(Boolean) };
 }
 
 function PageSettingsEditor({ initial, close }: { initial: BlogPageSettings; close: () => void }) {

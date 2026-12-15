@@ -6,6 +6,32 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { ManagedPageContent } from "@/lib/server/site-page";
 
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+      <path d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.5-4.1 4.2v2.3H7.8V13h2.7v8h3.2Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current" strokeWidth="1.9" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+      <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z" />
+    </svg>
+  );
+}
+
 export function Footer({ managed }: { managed?: ManagedPageContent | null }) {
   const t = useTranslations("Nav");
   const footer = useTranslations("Footer");
@@ -26,6 +52,11 @@ export function Footer({ managed }: { managed?: ManagedPageContent | null }) {
     { href: "/partner", label: t("partnerWithUs") },
     { href: "/#newsletter", label: locale === "fr" ? "Infolettre" : "Newsletter" },
   ] as const;
+  const socialLinks = [
+    { href: "https://www.facebook.com/profile.php?id=61596242495763", label: "Facebook", icon: FacebookIcon },
+    { href: "https://www.instagram.com/sharehopeforall", label: "Instagram", icon: InstagramIcon },
+    { href: "https://www.youtube.com/@ShareHope-r2f", label: "YouTube", icon: YouTubeIcon },
+  ] as const;
 
   return (
     <footer className="border-t border-[#E2E8F0] bg-[#F8FAFC] text-brand-navy">
@@ -40,6 +71,26 @@ export function Footer({ managed }: { managed?: ManagedPageContent | null }) {
                 ? "Aider les enfants, les jeunes adultes et les familles à bâtir un avenir plus sain et plus autonome."
                 : "Helping children, young adults, and families build healthier, more independent futures.")}
             </p>
+            <div className="mt-6">
+              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#111111] sm:text-[13px] sm:tracking-[0.18em]">
+                {locale === "fr" ? "Suivez-nous" : "Follow us"}
+              </p>
+              <div className="mt-3 flex items-center justify-center gap-2.5 lg:justify-start">
+                {socialLinks.map(({ href, label, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${locale === "fr" ? "Suivre ShareHope sur" : "Follow ShareHope on"} ${label}`}
+                    title={label}
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-[#D7DEE7] bg-white text-brand-navy shadow-sm transition hover:-translate-y-0.5 hover:border-brand-navy hover:bg-brand-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC72C] focus-visible:ring-offset-2"
+                  >
+                    <Icon />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-6 border-y border-[#E2E8F0] py-8 sm:gap-10 lg:contents">
