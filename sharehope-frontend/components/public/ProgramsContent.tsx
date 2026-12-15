@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { PublicProgram } from "@/types/program";
 
+const HERO_IMAGE = "/images/blank-placeholder.svg";
+
 type CategoryId = "all" | "education" | "health" | "community";
 
 interface ProgramRow {
@@ -13,12 +15,18 @@ interface ProgramRow {
   description: string;
   initiatives: readonly string[];
   buttonText: string;
-  image?: string;
+  image: string;
   imageAlt: string;
   rotationClass: string;
 }
 
 const ACCENT = { hex: "#13306B", text: "#FFFFFF" } as const;
+
+const IMAGES = {
+  education: "/images/blank-placeholder.svg",
+  health: "/images/blank-placeholder.svg",
+  community: "/images/blank-placeholder.svg",
+};
 
 const content = {
   en: {
@@ -169,8 +177,8 @@ export default function ProgramsContent({ locale, programs, heroImage, programIm
   const t = locale === "fr" ? content.fr : content.en;
 
   const rows: ProgramRow[] = programs
-    ? programs.filter((program) => program.category === "education" || program.category === "health" || program.category === "community").map((program, index) => ({ id: program.category as Exclude<CategoryId, "all">, slug: program.slug, title: program.title, description: program.description, initiatives: program.initiatives, buttonText: program.buttonText || (locale === "fr" ? "En savoir plus" : "Learn more"), image: programImages?.[program.category as Exclude<CategoryId, "all">] || program.imageUrl || undefined, imageAlt: program.imageAlt, rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }))
-    : t.rows.map((row, index) => ({ ...row, slug: row.id, image: programImages?.[row.id], rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }));
+    ? programs.filter((program) => program.category === "education" || program.category === "health" || program.category === "community").map((program, index) => ({ id: program.category as Exclude<CategoryId, "all">, slug: program.slug, title: program.title, description: program.description, initiatives: program.initiatives, buttonText: program.buttonText || (locale === "fr" ? "En savoir plus" : "Learn more"), image: programImages?.[program.category as Exclude<CategoryId, "all">] || program.imageUrl || IMAGES[program.category as keyof typeof IMAGES], imageAlt: program.imageAlt, rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }))
+    : t.rows.map((row, index) => ({ ...row, slug: row.id, image: programImages?.[row.id] || IMAGES[row.id], rotationClass: index === 1 ? "rotate-1" : "-rotate-1" }));
 
   return (
     <div className="bg-brand-cream">
@@ -190,11 +198,11 @@ export default function ProgramsContent({ locale, programs, heroImage, programIm
         </div>
 
         {/* Featured polaroid */}
-        {heroImage && <div className="flex justify-center pb-2 pt-4">
+        <div className="flex justify-center pb-2 pt-4">
           <div className="polaroid-frame relative w-full max-w-xl -rotate-1 rounded-sm border border-stone-200/80 bg-white p-4 pb-8">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-stone-100">
               <Image
-                src={heroImage}
+                src={heroImage || HERO_IMAGE}
                 alt={t.heroImageAlt}
                 fill
                 priority
@@ -207,7 +215,7 @@ export default function ProgramsContent({ locale, programs, heroImage, programIm
               {t.heroCaption}
             </p>
           </div>
-        </div>}
+        </div>
 
       </section>
 
@@ -223,7 +231,7 @@ export default function ProgramsContent({ locale, programs, heroImage, programIm
               className="grid grid-cols-1 items-center gap-10 border-t border-[#E5E0D8]/60 pt-16 transition-all duration-300 lg:grid-cols-12"
             >
               {/* Polaroid image */}
-              {row.image && <div
+              <div
                 className={`flex justify-center lg:col-span-5 ${
                   imageFirst ? "" : "order-1 lg:order-2"
                 }`}
@@ -242,11 +250,11 @@ export default function ProgramsContent({ locale, programs, heroImage, programIm
                     />
                   </div>
                 </div>
-              </div>}
+              </div>
 
               {/* Content */}
               <div
-                className={`space-y-5 ${row.image ? "lg:col-span-7" : "lg:col-span-12"} ${
+                className={`space-y-5 lg:col-span-7 ${
                   imageFirst ? "" : "order-2 lg:order-1"
                 }`}
               >
