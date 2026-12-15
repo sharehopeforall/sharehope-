@@ -4,8 +4,6 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 
-const NEWSLETTER_IMAGE = "https://tqf6nuipthkqkz7n.public.blob.vercel-storage.com/uploads/b57e8c53-3e3e-4547-8bcd-5985d3c4770a.webp";
-
 const copy = {
   en: {
     eyebrow: "Stay Connected",
@@ -101,7 +99,7 @@ export default function NewsletterSection({ locale, content: managedContent, edi
             </div>
             <div className="inline-block max-w-[260px] -rotate-2 rounded-sm border border-[#E5E0D8] bg-[#FAF7F2] p-3 pb-6 shadow-sm">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-neutral-100">
-                <Image src={NEWSLETTER_IMAGE} alt="ShareHope field updates" fill sizes="260px" className="object-cover" />
+                <Image src="/images/hero-placeholders/children-school.png" alt="Children carrying their school backpacks" fill sizes="260px" className="object-cover" />
               </div>
               <p className="pt-2 text-center font-handwriting text-sm font-bold text-[#121212]">Direct field notes &amp; story updates ♥</p>
             </div>
