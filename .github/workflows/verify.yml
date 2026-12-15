@@ -32,20 +32,10 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Prepare Maven wrapper
-        shell: bash
-        run: |
-          for attempt in 1 2 3; do
-            if ./mvnw --version; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              exit 1
-            fi
-            echo "::warning::Maven download attempt $attempt failed; retrying..."
-            sleep $((attempt * 5))
-          done
-      - run: ./mvnw --batch-mode test
+      - name: Verify Maven installation
+        run: mvn --version
+      - name: Test backend
+        run: mvn --batch-mode test
   frontend:
     runs-on: ubuntu-latest
     defaults:
