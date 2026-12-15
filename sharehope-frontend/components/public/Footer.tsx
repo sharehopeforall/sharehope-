@@ -32,6 +32,14 @@ function YouTubeIcon() {
   );
 }
 
+function TikTokIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+      <path d="M14.4 3c.3 2.1 1.6 3.7 3.6 4.4v3.1a8 8 0 0 1-3.6-1.2v5.2a5.5 5.5 0 1 1-4.8-5.4v3.2a2.4 2.4 0 1 0 1.7 2.3V3h3.1Z" />
+    </svg>
+  );
+}
+
 export function Footer({ managed }: { managed?: ManagedPageContent | null }) {
   const t = useTranslations("Nav");
   const footer = useTranslations("Footer");
@@ -53,6 +61,7 @@ export function Footer({ managed }: { managed?: ManagedPageContent | null }) {
     { href: "/#newsletter", label: locale === "fr" ? "Infolettre" : "Newsletter" },
   ] as const;
   const socialLinks = [
+    { href: "https://www.tiktok.com/@sharehopeforall", label: "TikTok", icon: TikTokIcon },
     { href: "https://www.facebook.com/profile.php?id=61596242495763", label: "Facebook", icon: FacebookIcon },
     { href: "https://www.instagram.com/sharehopeforall", label: "Instagram", icon: InstagramIcon },
     { href: "https://www.youtube.com/@ShareHope-r2f", label: "YouTube", icon: YouTubeIcon },
