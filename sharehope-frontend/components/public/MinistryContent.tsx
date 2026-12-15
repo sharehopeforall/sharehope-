@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BookOpen, Flame, HandHeart, HeartPulse, Music, PlayCircle, Users } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import MinistryPrayer from "./MinistryPrayer";
@@ -11,7 +12,17 @@ const OUTREACH_ICONS = [HandHeart, HeartPulse] as const;
 const OUTREACH_VIDEO = {
   youtubeId: "",
   src: "",
+  poster: "/images/ministry/video-cover.jpg",
 };
+
+// Replace these with the ministry's own photos (local files in public/images or Vercel Blob URLs).
+const OUTREACH_PHOTOS = [
+  "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=80",
+  "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=80",
+] as const;
 
 const copy = {
   en: {
@@ -66,6 +77,7 @@ const copy = {
       {
         title: "Youth",
         intro: "Young people today face pressure from every side. Pray that they would find their identity in Christ and the courage to lead.",
+        image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "Young people gathered together",
         keyVerse: "“For I know the plans I have for you, plans to give you hope and a future.”",
         keyVerseRef: "Jeremiah 29:11",
@@ -78,6 +90,7 @@ const copy = {
       {
         title: "Widows",
         intro: "Many widows carry grief, loneliness, and the weight of providing for their families alone. Pray for comfort, provision, and community.",
+        image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "A widow receiving a visit at home",
         keyVerse: "“A father to the fatherless, a defender of widows, is God in his holy dwelling.”",
         keyVerseRef: "Psalm 68:5",
@@ -90,6 +103,7 @@ const copy = {
       {
         title: "The sick",
         intro: "Every week our team sits beside hospital beds. Pray for healing, for strength for families, and for those who care for the sick.",
+        image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "A hospital room",
         keyVerse: "“I will restore you to health and heal your wounds,” declares the Lord.",
         keyVerseRef: "Jeremiah 30:17",
@@ -159,6 +173,7 @@ const copy = {
       {
         title: "Jeunesse",
         intro: "Les jeunes d'aujourd'hui subissent des pressions de toutes parts. Priez pour qu'ils trouvent leur identité en Christ et le courage de diriger.",
+        image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "Des jeunes réunis",
         keyVerse: "« Car je connais les projets que j'ai formés sur vous, des projets de paix, afin de vous donner un avenir et de l'espérance. »",
         keyVerseRef: "Jérémie 29.11",
@@ -171,6 +186,7 @@ const copy = {
       {
         title: "Veuves",
         intro: "Beaucoup de veuves portent le deuil, la solitude et la charge de subvenir seules aux besoins de leur famille. Priez pour le réconfort, la provision et la communauté.",
+        image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "Une veuve reçoit une visite chez elle",
         keyVerse: "« Le père des orphelins, le défenseur des veuves, c'est Dieu dans sa demeure sainte. »",
         keyVerseRef: "Psaume 68.6",
@@ -183,6 +199,7 @@ const copy = {
       {
         title: "Malades",
         intro: "Chaque semaine, notre équipe s'assoit au chevet des patients. Priez pour la guérison, la force des familles et ceux qui prennent soin des malades.",
+        image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "Une chambre d'hôpital",
         keyVerse: "« Je te guérirai, je panserai tes plaies, dit l'Éternel. »",
         keyVerseRef: "Jérémie 30.17",
@@ -218,6 +235,7 @@ function OutreachVideo({ title, placeholder }: { title: string; placeholder: str
     return (
       <video
         src={OUTREACH_VIDEO.src}
+        poster={OUTREACH_VIDEO.poster}
         controls
         playsInline
         className="absolute inset-0 h-full w-full bg-black object-contain"
@@ -228,6 +246,7 @@ function OutreachVideo({ title, placeholder }: { title: string; placeholder: str
     <>
       <video
         data-visual-key="ministry-outreach-video"
+        poster={OUTREACH_VIDEO.poster}
         controls
         playsInline
         preload="metadata"
@@ -249,6 +268,15 @@ export default function MinistryContent({ locale }: { locale: string }) {
     <div className="bg-brand-cream text-[#121212]">
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-navy text-white">
+        <Image
+          src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1800&q=80"
+          alt={t.heroImageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-brand-navy/30" />
         <div className="mx-auto flex min-h-[560px] max-w-4xl flex-col items-center justify-end px-6 pb-20 pt-32 text-center">
           <p className="font-mono-spaced flex items-center gap-2 text-xs font-bold uppercase text-[#FFC72C]">
             <Flame size={14} /> {t.eyebrow}
@@ -280,7 +308,7 @@ export default function MinistryContent({ locale }: { locale: string }) {
         <div className="absolute -left-32 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-[#2F5BB7]/30 blur-3xl" />
         <div className="absolute -bottom-40 right-0 -z-10 h-[380px] w-[380px] rounded-full bg-[#13306B]/60 blur-3xl" />
         <div className="mx-auto max-w-6xl">
-          <div>
+          <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <h2 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">{t.programEyebrow}</h2>
               <p className="font-serif mt-3 text-xl italic text-[#A9C4F5]">{t.programTitle}</p>
@@ -291,6 +319,17 @@ export default function MinistryContent({ locale }: { locale: string }) {
               >
                 {t.programCta} →
               </Link>
+            </div>
+            <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl">
+                <Image
+                  src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80"
+                  alt={t.programImageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
           <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
@@ -339,6 +378,26 @@ export default function MinistryContent({ locale }: { locale: string }) {
           </div>
         </div>
 
+        {/* Photo gallery */}
+        <div className="mt-16">
+          <h3 className="font-serif text-center text-2xl font-bold text-brand-navy sm:text-3xl">{t.galleryTitle}</h3>
+          <div className="mt-8 grid auto-rows-[180px] grid-cols-2 gap-4 sm:auto-rows-[220px] lg:grid-cols-4">
+            {OUTREACH_PHOTOS.map((src, i) => (
+              <div
+                key={src}
+                className={`relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 row-span-2" : ""}`}
+              >
+                <Image
+                  src={src}
+                  alt={t.galleryAlts[i]}
+                  fill
+                  sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
+                  className="object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <MinistryPrayer

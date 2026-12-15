@@ -40,6 +40,7 @@ export const copy = {
         date: "Nov 7, 2026",
         publishedAt: "2026-11-07",
         readTime: "3 min read",
+        image: "/images/sharehope-cover.png",
         imageAlt: "A smiling girl holding her new school backpack",
         body: [
           "For a child, a school bag is more than something to carry books in. It means: I belong at school, like everyone else.",
@@ -57,6 +58,7 @@ export const copy = {
         date: "Nov 5, 2026",
         publishedAt: "2026-11-05",
         readTime: "3 min read",
+        image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "A widow receiving a visit at home",
         body: [
           "Scripture asks us to look after widows in their distress. At ShareHope, that is not an idea. It is women we know, and families we walk beside.",
@@ -74,6 +76,7 @@ export const copy = {
         date: "Nov 3, 2026",
         publishedAt: "2026-11-03",
         readTime: "4 min read",
+        image: "/images/sharehope-hero-collage.png",
         imageAlt: "Children and families supported by ShareHope",
         body: [
           "Some days, there was nothing to eat. Our founder was raised by her paternal grandmother, who pawned her wraps and jewelry to put food on the table, and sometimes could not find the money to get them back. When everything had been pawned, they went days without eating.",
@@ -92,6 +95,7 @@ export const copy = {
         date: "Nov 1, 2026",
         publishedAt: "2026-11-01",
         readTime: "3 min read",
+        image: "/images/education-hero-group.png",
         imageAlt: "Children holding the school supplies they received",
         body: [
           "Every organization has a beginning. Ours was small, close to home, and driven by one simple question: who needs help right now?",
@@ -129,6 +133,7 @@ export const copy = {
         date: "7 nov. 2026",
         publishedAt: "2026-11-07",
         readTime: "3 min de lecture",
+        image: "/images/sharehope-cover.png",
         imageAlt: "Une fillette souriante tenant son nouveau sac d'école",
         body: [
           "Pour un enfant, un sac d'école est bien plus qu'un objet pour porter ses cahiers. Il veut dire : j'ai ma place à l'école, comme les autres.",
@@ -146,6 +151,7 @@ export const copy = {
         date: "5 nov. 2026",
         publishedAt: "2026-11-05",
         readTime: "3 min de lecture",
+        image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=80",
         imageAlt: "Une veuve reçoit une visite chez elle",
         body: [
           "L'Écriture nous demande de visiter les veuves dans leurs afflictions. Chez ShareHope, ce n'est pas une idée : ce sont des femmes que nous connaissons, et des familles que nous accompagnons.",
@@ -163,6 +169,7 @@ export const copy = {
         date: "3 nov. 2026",
         publishedAt: "2026-11-03",
         readTime: "4 min de lecture",
+        image: "/images/sharehope-hero-collage.png",
         imageAlt: "Des enfants et des familles soutenus par ShareHope",
         body: [
           "Certains jours, il n'y avait rien à manger. Notre fondatrice a été élevée par sa grand-mère paternelle, qui mettait ses pagnes et ses bijoux en gage pour nourrir la famille, et qui parfois ne trouvait pas l'argent pour les récupérer. Quand tout avait été mis en gage, elles restaient des jours sans manger.",
@@ -181,6 +188,7 @@ export const copy = {
         date: "1 nov. 2026",
         publishedAt: "2026-11-01",
         readTime: "3 min de lecture",
+        image: "/images/education-hero-group.png",
         imageAlt: "Des enfants tenant les fournitures scolaires reçues",
         body: [
           "Chaque organisation a un commencement. Le nôtre était modeste, tout proche, et guidé par une question simple : qui a besoin d'aide en ce moment ?",

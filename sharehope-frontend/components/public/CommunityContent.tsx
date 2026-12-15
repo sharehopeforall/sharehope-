@@ -1,5 +1,12 @@
+import Image from "next/image";
 import { ArrowRight, GraduationCap, HeartHandshake, Home, ShoppingBasket, Store, Wallet } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+const images = {
+  hero: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=2000&q=85",
+  family: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
+  widows: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=85",
+};
 
 const ITEM_ICONS = {
   basket: ShoppingBasket,
@@ -24,6 +31,8 @@ const copy = {
         label: "Family support",
         title: "Families in need",
         body: "Many families are one emergency away from crisis. We help parents cover the basics, keep their children in school, and find stability again.",
+        image: images.family,
+        imageAlt: "A family together at home",
         items: [
           { icon: "basket", title: "Food & essentials", body: "Food baskets and household supplies when money runs out." },
           { icon: "wallet", title: "Emergency financial help", body: "Help with rent, medical bills, and urgent needs." },
@@ -37,6 +46,8 @@ const copy = {
         label: "Widows in need",
         title: "No widow should face hardship alone",
         body: "Losing a husband often means losing the family's main income. We walk alongside widows with direct financial support and care, so they can provide for their children with dignity.",
+        image: images.widows,
+        imageAlt: "A widow receiving support at her home",
         items: [
           { icon: "wallet", title: "Monthly financial assistance", body: "Regular support to cover food, rent, and daily needs." },
           { icon: "school", title: "Help for her children", body: "School fees and supplies for widows' children." },
@@ -60,6 +71,8 @@ const copy = {
         label: "Soutien familial",
         title: "Familles dans le besoin",
         body: "Beaucoup de familles sont à une urgence de la crise. Nous aidons les parents à couvrir l'essentiel, à garder leurs enfants à l'école et à retrouver la stabilité.",
+        image: images.family,
+        imageAlt: "Une famille réunie à la maison",
         items: [
           { icon: "basket", title: "Nourriture et essentiels", body: "Paniers alimentaires et produits de base quand l'argent manque." },
           { icon: "wallet", title: "Aide financière d'urgence", body: "Aide pour le loyer, les frais médicaux et les besoins urgents." },
@@ -73,6 +86,8 @@ const copy = {
         label: "Veuves dans le besoin",
         title: "Aucune veuve ne devrait affronter l'épreuve seule",
         body: "Perdre son mari signifie souvent perdre le principal revenu de la famille. Nous accompagnons les veuves avec un soutien financier direct et une présence, pour qu'elles subviennent aux besoins de leurs enfants dans la dignité.",
+        image: images.widows,
+        imageAlt: "Une veuve reçoit du soutien chez elle",
         items: [
           { icon: "wallet", title: "Aide financière mensuelle", body: "Un soutien régulier pour la nourriture, le loyer et le quotidien." },
           { icon: "school", title: "Aide pour ses enfants", body: "Frais et fournitures scolaires pour les enfants des veuves." },
@@ -91,7 +106,7 @@ export default function CommunityContent({ locale }: { locale: string }) {
   return (
     <div className="overflow-hidden bg-[#F7F1E6] text-brand-navy">
       <section className="bg-brand-navy text-white">
-        <div className="mx-auto max-w-[1440px] lg:min-h-[520px]">
+        <div className="mx-auto grid max-w-[1440px] lg:min-h-[640px] lg:grid-cols-2">
           <div className="order-2 flex items-center px-6 py-14 sm:px-10 sm:py-20 lg:order-1 lg:px-16 xl:px-24">
             <div className="max-w-xl">
               <p className="type-eyebrow flex items-center gap-3 text-[#F6C54B]">
@@ -110,6 +125,10 @@ export default function CommunityContent({ locale }: { locale: string }) {
               </Link>
             </div>
           </div>
+          <div className="relative order-1 min-h-[320px] overflow-hidden sm:min-h-[420px] lg:order-2 lg:min-h-full">
+            <Image src={images.hero} alt="Families gathered together" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent lg:bg-gradient-to-r lg:from-brand-navy/25 lg:via-transparent" />
+          </div>
         </div>
       </section>
 
@@ -122,9 +141,14 @@ export default function CommunityContent({ locale }: { locale: string }) {
               const accentBg = widows ? "bg-brand-orange" : "bg-brand-green";
               return (
                 <article key={area.key}>
-                  <div>
+                  <div className="grid items-center lg:grid-cols-12">
+                    <div className={`relative h-[300px] overflow-hidden rounded-3xl sm:h-[420px] lg:row-start-1 lg:h-[520px] ${widows ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-8 lg:col-start-1"}`}>
+                      <Image src={area.image} alt={area.imageAlt} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
+                    </div>
                     <div
-                      className="relative z-10 rounded-3xl bg-white p-8 shadow-[0_24px_70px_rgba(15,41,66,0.16)] sm:p-10 lg:p-12"
+                      className={`relative z-10 -mt-16 mx-4 rounded-3xl bg-white p-8 shadow-[0_24px_70px_rgba(15,41,66,0.16)] sm:mx-8 sm:p-10 lg:row-start-1 lg:mx-0 lg:mt-0 lg:p-12 ${
+                        widows ? "lg:col-span-6 lg:col-start-1" : "lg:col-span-6 lg:col-start-7"
+                      }`}
                     >
                       <p className={`flex items-center gap-3 text-xs font-black uppercase tracking-[0.18em] ${accent}`}>
                         <span className={`h-0.5 w-8 ${accentBg}`} />

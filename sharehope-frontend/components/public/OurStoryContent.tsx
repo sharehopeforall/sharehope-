@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { ManagedPageContent } from "@/lib/server/site-page";
 
@@ -12,18 +13,21 @@ const copy = {
         label: "Chapter One",
         title: "The promise",
         body: "Our founder was raised by her grandmother, who sometimes pawned her wraps and jewelry so they could eat. On the hardest days, there was only a glass of water. After her father passed away, she spent three years out of school. In those years she made a promise: she would do everything she could so that no one would live what she lived. That promise became ShareHope.",
+        image: "/images/blank-placeholder.svg",
         imageAlt: "Students in a classroom raising their hands",
       },
       {
         label: "Chapter Two",
         title: "Where it began",
         body: "In 2022, it started as People's Care Center. We shared school supplies and food with children in need, and placed some in apprenticeships such as sewing. Then we thought of families who cannot provide three meals a day, and began distributing food at Christmas. We visit sick children in hospital with gifts and prayer, and we help single mothers start a small trade to provide for their children. And the list continues.",
+        image: "/images/blank-placeholder.svg",
         imageAlt: "Hands joined together in a circle",
       },
       {
         label: "Chapter Three",
         title: "Where we're going",
         body: "The families we serve tell us they found hope again, because someone cares about them. Their words move us to tears, and they challenge us to do more. We have learned that there is more joy in giving than in receiving, and that we must empty our hands to receive new blessings. We cannot do this alone. The next chapter needs you.",
+        image: "/images/blank-placeholder.svg",
         imageAlt: "Children walking together on a road",
       },
     ],
@@ -44,18 +48,21 @@ const copy = {
         label: "Chapitre un",
         title: "La promesse",
         body: "Notre fondatrice a été élevée par sa grand-mère, qui mettait parfois ses pagnes et ses bijoux en gage pour qu'elles puissent manger. Les jours les plus durs, il n'y avait qu'un verre d'eau. Après le décès de son père, elle est restée trois ans sans aller à l'école. Pendant ces années, elle s'est fait une promesse : tout faire pour que personne ne vive ce qu'elle a vécu. Cette promesse est devenue ShareHope.",
+        image: "/images/blank-placeholder.svg",
         imageAlt: "Des élèves lèvent la main dans une salle de classe",
       },
       {
         label: "Chapitre deux",
         title: "Les premiers pas",
         body: "En 2022, tout a commencé sous le nom de People's Care Center. Nous avons partagé des fournitures scolaires et des vivres avec des enfants démunis, et placé certains en apprentissage, comme la couture. Puis nous avons pensé aux familles qui ne peuvent pas assurer trois repas par jour, et avons commencé à distribuer des vivres à Noël. Nous rendons visite aux enfants malades à l'hôpital avec des cadeaux et la prière, et nous aidons des mères célibataires à lancer un petit commerce pour subvenir aux besoins de leurs enfants. Et la liste continue.",
+        image: "/images/blank-placeholder.svg",
         imageAlt: "Des mains jointes formant un cercle",
       },
       {
         label: "Chapitre trois",
         title: "La suite",
         body: "Les familles que nous servons nous disent avoir retrouvé l'espoir, parce que quelqu'un se soucie d'elles. Leurs mots nous émeuvent aux larmes et nous défient de faire plus. Nous avons appris qu'il y a plus de joie à donner qu'à recevoir, et qu'il faut vider nos mains pour recevoir de nouvelles bénédictions. Nous ne pouvons pas le faire seuls. Le prochain chapitre a besoin de vous.",
+        image: "/images/blank-placeholder.svg",
         imageAlt: "Des enfants marchent ensemble sur un chemin",
       },
     ],
@@ -83,11 +90,32 @@ export default function OurStoryContent({ locale, managed }: { locale: string; m
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">{t.lead}</p>
       </section>
 
+      {/* Full-width hero image */}
+      <div className="relative mx-auto aspect-[21/9] max-w-6xl overflow-hidden rounded-2xl shadow-xl sm:mx-6 lg:mx-auto">
+        <Image
+          src="/images/blank-placeholder.svg"
+          alt={t.heroImageAlt}
+          fill
+          priority
+          sizes="(min-width: 1152px) 1152px, 100vw"
+          className="object-cover object-[center_38%]"
+        />
+      </div>
+
       {/* Chapters — alternating editorial rows */}
       <div className="mx-auto max-w-5xl space-y-24 px-6 py-24">
-        {t.chapters.map((chapter) => (
-          <section key={chapter.title} className="mx-auto max-w-3xl">
-            <div>
+        {t.chapters.map((chapter, i) => (
+          <section key={chapter.title} className="grid items-center gap-10 lg:grid-cols-2">
+            <div className={`relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+              <Image
+                src={chapter.image}
+                alt={chapter.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className={i % 2 === 1 ? "lg:order-1" : ""}>
               <p className="font-mono-spaced text-xs font-bold uppercase text-[#F05A24]">{chapter.label}</p>
               <h2 className="font-serif mt-3 text-3xl font-bold text-brand-navy sm:text-4xl">{chapter.title}</h2>
               <p className="mt-5 text-base leading-[1.8] text-slate-700">{chapter.body}</p>

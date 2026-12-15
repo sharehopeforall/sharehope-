@@ -1,5 +1,13 @@
+import Image from "next/image";
 import { ArrowRight, Baby, HandHeart, HeartPulse } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+const images = {
+  hero: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85",
+  visits: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=85",
+  mothers: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1000&q=85",
+  families: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=85",
+};
 
 const copy = {
   en: {
@@ -21,16 +29,19 @@ const copy = {
         icon: HeartPulse,
         title: "Visiting the sick",
         body: "We visit people who are ill at home and in hospital, bringing comfort, prayer, and a listening ear.",
+        image: images.visits,
       },
       {
         icon: Baby,
         title: "Support for expectant mothers",
         body: "Visits, encouragement, and practical help for pregnant women, so no mother walks through pregnancy alone.",
+        image: images.mothers,
       },
       {
         icon: HandHeart,
         title: "Standing with families",
         body: "When illness strikes, we bring care packages, prayer, and help with medical bills, so families don't face it alone.",
+        image: images.families,
       },
     ],
     bandTitle: "Care within reach changes everything.",
@@ -63,16 +74,19 @@ const copy = {
         icon: HeartPulse,
         title: "Visiter les malades",
         body: "Nous rendons visite aux personnes malades, chez elles et à l'hôpital, pour leur apporter réconfort, prière et écoute.",
+        image: images.visits,
       },
       {
         icon: Baby,
         title: "Soutien aux futures mamans",
         body: "Des visites, des encouragements et une aide concrète pour les femmes enceintes, afin qu'aucune mère ne vive sa grossesse seule.",
+        image: images.mothers,
       },
       {
         icon: HandHeart,
         title: "Aux côtés des familles",
         body: "Quand la maladie frappe, nous apportons des colis de soins, la prière et une aide pour les frais médicaux, afin que les familles ne l'affrontent pas seules.",
+        image: images.families,
       },
     ],
     bandTitle: "Des soins à portée de main changent tout.",
@@ -94,7 +108,7 @@ export default function HealthContent({ locale }: { locale: string }) {
   return (
     <div className="bg-white text-brand-navy">
       {/* Split hero */}
-      <section>
+      <section className="grid lg:grid-cols-2">
         <div className="flex items-center bg-[#FAF6ED] px-6 py-16 sm:py-24 lg:pl-16 lg:pr-12 xl:pl-24">
           <div className="max-w-xl">
             <p className="type-eyebrow text-brand-green">{t.heroEyebrow}</p>
@@ -115,6 +129,9 @@ export default function HealthContent({ locale }: { locale: string }) {
               </a>
             </div>
           </div>
+        </div>
+        <div className="relative min-h-[320px] lg:min-h-[640px]">
+          <Image data-visual-key="health-hero-image" src={images.hero} alt="A healthcare provider supporting community health" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 
@@ -138,11 +155,15 @@ export default function HealthContent({ locale }: { locale: string }) {
             <h2 className="type-section-title mt-5 text-balance">{t.featuresTitle}</h2>
           </div>
           <div className="mt-16 space-y-16">
-            {t.features.map((feature) => {
+            {t.features.map((feature, index) => {
               const Icon = feature.icon;
+              const reversed = index % 2 === 1;
               return (
-                <article key={feature.title} className="grid items-center gap-10">
-                  <div>
+                <article key={feature.title} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                  <div className={`relative aspect-[4/3] overflow-hidden rounded-sm shadow-xl lg:col-span-5 ${reversed ? "lg:order-2" : ""}`}>
+                    <Image data-visual-key={`health-feature-image-${index + 1}`} src={feature.image} alt={feature.title} fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
                     <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">
                       <Icon size={28} strokeWidth={1.75} />
                     </div>
