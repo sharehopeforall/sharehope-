@@ -13,7 +13,9 @@ function builtInPosts(locale: string): PublicBlogPost[] {
 }
 
 async function findPost(locale: string, slug: string) {
-  return (await getPublicBlogPost(locale, slug)) ?? builtInPosts(locale).find((item) => item.slug === slug) ?? null;
+  const fallback = builtInPosts(locale).find((item) => item.slug === slug) ?? null;
+  const remote = await getPublicBlogPost(locale, slug);
+  return remote ? { ...remote, coverImageUrl: remote.coverImageUrl || fallback?.coverImageUrl || null } : fallback;
 }
 
 function embed(url: string | null) { if (!url) return null; try { const parsed = new URL(url); if (parsed.hostname.includes("youtube.com")) return parsed.searchParams.get("v") ? `https://www.youtube.com/embed/${parsed.searchParams.get("v")}` : null; if (parsed.hostname === "youtu.be") return `https://www.youtube.com/embed/${parsed.pathname.slice(1)}`; if (parsed.hostname.includes("vimeo.com")) return `https://player.vimeo.com/video/${parsed.pathname.split("/").filter(Boolean).pop()}`; } catch { return null; } return null; }
